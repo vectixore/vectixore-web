@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <link rel="canonical" href="https://vectixore.com/it/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="en" href="https://vectixore.com/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="de" href="https://vectixore.com/de/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="fr" href="https://vectixore.com/fr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="tr" href="https://vectixore.com/tr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="es" href="https://vectixore.com/es/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="it" href="https://vectixore.com/it/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="pt" href="https://vectixore.com/pt/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="pl" href="https://vectixore.com/pl/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="x-default" href="https://vectixore.com/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+
+    <!-- GTM: gated behind consent (activated by assets/consent.js after "Accept all") -->
+    <script type="text/plain" data-cookiecategory="analytics">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MXJQJRXG');</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zero Data Retention sui LLM cloud: non del tutto sicuro</title>
+    <meta name="description" content="Un'etichetta ZDR vincola solo il primo passaggio, non ogni sub-responsabile. Cosa ha mostrato l'incidente di routing del 2026 e cosa richiede l'Art. 28 GDPR.">
+    <meta name="author" content="Ahmet Akyuz">
+    <meta name="keywords" content="zero data retention, ZDR, routing LLM, oscuramento PII, GDPR articolo 28, CCPA, oscuramento sul dispositivo, sovranità dei dati">
+    <link rel="alternate" type="application/rss+xml" title="Vectixore Blog" href="https://vectixore.com/blog/feed.xml" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Perché lo Zero Data Retention sulle API LLM cloud non è del tutto sicuro: lezioni dall'incidente di routing del novembre 2026",
+      "description": "Un'etichetta di conservazione zero dei dati è una promessa contrattuale sul primo passaggio, non una garanzia tecnica che copre i sub-responsabili a valle. Un'analisi architetturale dell'esposizione ai sensi dell'Art. 28 del GDPR e del CCPA per i team che inviano documenti all'IA cloud.",
+      "image": "https://vectixore.com/assets/og-image.png",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-29",
+      "inLanguage": "it",
+      "keywords": ["zero data retention", "ZDR", "routing LLM", "oscuramento PII", "GDPR articolo 28", "CCPA", "oscuramento sul dispositivo", "sovranità dei dati"],
+      "author": {
+        "@type": "Person",
+        "name": "Ahmet Akyuz",
+        "url": "https://vectixore.com/about.html",
+        "sameAs": ["https://www.linkedin.com/in/ahmet-a-45a3763b6"]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Vectixore LTD",
+        "url": "https://vectixore.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://vectixore.com/assets/og-image.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://vectixore.com/it/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html"
+      },
+      "about": [
+        { "@type": "Thing", "name": "Zero Data Retention" },
+        { "@type": "Thing", "name": "LLM API routing" },
+        { "@type": "Thing", "name": "Data protection" },
+        { "@type": "Legislation", "name": "EU General Data Protection Regulation", "legislationIdentifier": "Regulation (EU) 2016/679" },
+        { "@type": "Legislation", "name": "California Consumer Privacy Act", "legislationIdentifier": "Cal. Civ. Code § 1798.100" }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Un'etichetta Zero Data Retention garantisce che i prompt non vengano registrati?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Un'etichetta ZDR è una dichiarazione di politica contrattuale del fornitore che serve la richiesta. In una catena di routing a più passaggi, un fornitore può inoltrare la richiesta a un altro endpoint, e il router non può osservare ciò che accade dopo che la richiesta lo ha lasciato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa è accaduto nell'incidente di routing LLM del novembre 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I ricercatori di sicurezza hanno inserito URL di test unici nei prompt e hanno rilevato che tali URL sono stati visitati da 40 a 130 ore dopo le richieste. I fornitori hanno riferito che alcune richieste erano state inoltrate a un fornitore di modelli invece di essere servite su infrastruttura isolata, e il fornitore del modello ha riferito che i suoi strumenti di sicurezza avevano registrato e sondato URL provenienti da richieste inoltrate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L'oscuramento locale pre-cloud sostituisce un accordo sul trattamento dei dati?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Un accordo sul trattamento dei dati è uno strumento legale che si applica dopo che un trasferimento è avvenuto. L'oscuramento locale rimuove i dati personali prima del trasferimento, il che riduce l'ambito che un accordo sul trattamento deve coprire. Le due misure sono complementari, non intercambiabili."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Il CCPA della California richiede l'oscuramento locale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Il CCPA, modificato dal CPRA, riconosce ai consumatori i diritti di sapere, cancellare, rettificare e limitare l'uso di informazioni personali sensibili. Non prescrive come un'impresa debba raggiungere questo risultato. L'oscuramento locale aiuta restringendo i campi sensibili che un'impresa raccoglierebbe altrimenti e di cui dovrebbe rendere conto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali sono i limiti degli strumenti di oscuramento locale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il rilevamento è probabilistico e l'OCR può perdere testo, quindi l'output deve essere verificato. Uno strumento di oscuramento non decide se un documento è conforme e non fornisce consulenza legale."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <meta property="og:title" content="Perché lo Zero Data Retention sulle API LLM cloud non è del tutto sicuro">
+    <meta property="og:description" content="Un'etichetta di conservazione zero dei dati vincola il primo passaggio, non ogni sub-responsabile. Cosa ha mostrato l'incidente di routing LLM del novembre 2026.">
+    <meta property="og:image" content="https://vectixore.com/assets/og-image.png?v=2">
+    <meta property="og:url" content="https://vectixore.com/it/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:type" content="article">
+    <meta property="article:author" content="https://www.linkedin.com/in/ahmet-a-45a3763b6">
+    <meta property="article:published_time" content="2026-11-28T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-29T00:00:00+00:00">
+    <meta property="article:tag" content="Zero Data Retention">
+    <meta property="article:tag" content="Routing LLM">
+    <meta property="article:tag" content="Oscuramento PII">
+    <meta property="article:tag" content="GDPR articolo 28">
+    <meta property="article:tag" content="CCPA">
+    <meta property="article:tag" content="Sovranità dei dati">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="https://vectixore.com/assets/favicon.ico?v=2">
+    <link rel="icon" type="image/png" href="https://vectixore.com/assets/favicon.png?v=2">
+
+    <style>
+        :root {
+            --bg: #121212;
+            --card: #1a1a1a;
+            --card-subtle: #202020;
+            --text: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #0066FF;
+            --accent-hover: #3385ff;
+            --border: #2a2a2a;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .nav-bar { width: 100%; border-bottom: 1px solid var(--border); background: rgba(18, 18, 18, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; z-index: 100; }
+        .nav-content { max-width: 1100px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { font-weight: 800; color: #fff; font-size: 1.1rem; text-decoration: none; letter-spacing: 0.5px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; margin-left: 20px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #4d94ff; }
+        .lang-switch { position: relative; display: inline-block; margin-left: 20px; }
+        .lang-switch summary { list-style: none; cursor: pointer; color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+        .lang-switch summary::-webkit-details-marker { display: none; }
+        .lang-switch summary:hover { color: #4d94ff; }
+        .lang-switch img { width: 16px; height: 12px; display: block; border-radius: 2px; }
+        .lang-menu { position: absolute; right: 0; top: 150%; background: #1a1a1a; border: 1px solid var(--border); border-radius: 8px; padding: 6px 0; min-width: 175px; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+        .lang-menu a { display: flex; align-items: center; gap: 8px; padding: 8px 14px; color: var(--text-muted); font-size: 0.9rem; text-decoration: none; margin: 0; white-space: nowrap; }
+        .lang-menu a:hover { background: rgba(0,102,255,0.1); color: #4d94ff; }
+        .lang-menu a.active { color: #4d94ff; }
+
+        .container { max-width: 780px; width: 100%; padding: 120px 20px 40px; margin: 0 auto; box-sizing: border-box; }
+
+        .breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px; }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .article-header { margin-bottom: 35px; }
+        .article-header h1 { font-size: 2.6rem; color: #fff; margin: 0 0 16px 0; font-weight: 800; letter-spacing: -1px; line-height: 1.2; }
+        .article-meta { font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border); padding-bottom: 18px; line-height: 1.7; }
+        .article-meta strong { color: var(--text); }
+        .article-meta a { color: var(--accent); text-decoration: none; }
+        .article-meta a:hover { text-decoration: underline; }
+
+        .article-body { font-size: 1.05rem; line-height: 1.75; color: #d6d9de; }
+        .article-body h2 { font-size: 1.65rem; color: #fff; margin: 45px 0 18px 0; border-left: 3px solid var(--accent); padding-left: 16px; letter-spacing: -0.4px; }
+        .article-body h3 { font-size: 1.2rem; color: #fff; margin: 32px 0 12px 0; }
+        .article-body p { margin: 0 0 18px 0; }
+        .article-body a { color: var(--accent); text-decoration: none; }
+        .article-body a:hover { text-decoration: underline; }
+        .article-body strong { color: #fff; }
+
+        .takeaways { background: var(--card-subtle); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 28px; margin-bottom: 40px; }
+        .takeaways h2 { font-size: 1.05rem; color: #fff; margin: 0 0 14px 0; border: none; padding: 0; text-transform: uppercase; letter-spacing: 0.06em; }
+        .takeaways ul { list-style: none; padding: 0; margin: 0; }
+        .takeaways li { position: relative; padding-left: 22px; margin-bottom: 10px; color: #d6d9de; font-size: 0.98rem; line-height: 1.6; }
+        .takeaways li::before { content: '›'; color: var(--accent); position: absolute; left: 0; font-weight: bold; font-size: 1.1rem; line-height: 1; }
+
+        .limits { list-style: none; padding: 0; margin: 0 0 22px 0; }
+        .limits li { position: relative; padding-left: 22px; margin-bottom: 12px; color: #d6d9de; line-height: 1.7; }
+        .limits li::before { content: '›'; color: var(--accent); position: absolute; left: 0; font-weight: bold; font-size: 1.1rem; line-height: 1; }
+        .limits li strong { color: #fff; }
+
+        .table-wrapper { overflow-x: auto; margin: 25px 0 30px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border); padding: 12px 14px; text-align: left; vertical-align: top; }
+        thead th { background: var(--card-subtle); color: #fff; font-weight: 600; }
+        tbody td { color: var(--text-muted); line-height: 1.55; }
+        tbody td:first-child { color: var(--text); font-weight: 500; }
+        tbody tr td.doxudel-col { color: #d6d9de; background: rgba(0,102,255,0.06); }
+
+        ol.steps { padding-left: 22px; margin: 0 0 18px 0; }
+        ol.steps li { margin-bottom: 14px; color: #d6d9de; line-height: 1.7; }
+        ol.steps li strong { color: #fff; }
+
+        .callout { background: var(--card-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin: 30px 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.65; }
+        .callout strong { color: #fff; }
+
+        .faq { margin-top: 45px; }
+        .faq h2 { font-size: 1.3rem; color: #fff; margin: 0 0 20px 0; border-left: 3px solid var(--accent); padding-left: 16px; font-weight: 700; letter-spacing: -0.3px; }
+        .faq h3 { font-size: 1.05rem; color: #fff; margin: 0 0 8px 0; font-weight: 600; }
+        .faq p { margin: 0 0 22px 0; font-size: 0.98rem; line-height: 1.7; color: #d6d9de; }
+
+        .sources { margin-top: 45px; }        .sources h2 { font-size: 1.3rem; color: #fff; margin: 0 0 14px 0; border-left: 3px solid var(--accent); padding-left: 16px; }
+        .sources ol { padding-left: 22px; margin: 0; }
+        .sources li { margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+        .sources a { color: var(--accent); text-decoration: none; }
+        .sources a:hover { text-decoration: underline; }
+
+        .cta-box { margin-top: 50px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; text-align: center; }
+        .cta-box h2 { font-size: 1.35rem; color: #fff; margin: 0 0 12px 0; }
+        .cta-box p { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 22px 0; line-height: 1.6; }
+        .cta-btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 12px 26px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; transition: background 0.2s; }
+        .cta-btn:hover { background: var(--accent-hover); }
+
+        .footer { margin-top: 80px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 40px; padding-bottom: 40px; text-align: center; line-height: 1.8; }
+        .footer-links { margin-bottom: 20px; }
+        .footer a { color: var(--text-muted); text-decoration: none; margin: 0 10px; transition: color 0.2s; }
+        .footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .container { padding-top: 100px; }
+            .article-header h1 { font-size: 1.85rem; }
+            .article-body { font-size: 1rem; }
+            .article-body h2 { font-size: 1.35rem; }
+            .nav-content { flex-wrap: wrap; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="/it/" class="nav-brand">VECTIXORE LTD</a>
+            <div class="nav-links">
+                <a href="/it/">Azienda</a>
+                <a href="/it/doxudel.html">Doxudel</a>
+                <a href="/it/blog/" class="active">Blog</a>
+                <a href="/it/about.html">Chi siamo</a>
+                
+                <details class="lang-switch">
+                    <summary><img src="https://flagcdn.com/16x12/it.png" alt="IT"> IT ▾</summary>
+                    <div class="lang-menu">
+                        <a href="/de/" hreflang="de"><img src="https://flagcdn.com/16x12/de.png" alt=""> Deutsch</a>
+                        <a href="/" hreflang="en"><img src="https://flagcdn.com/16x12/gb.png" alt=""> English</a>
+                        <a href="/es/" hreflang="es"><img src="https://flagcdn.com/16x12/es.png" alt=""> Español</a>
+                        <a href="/fr/" hreflang="fr"><img src="https://flagcdn.com/16x12/fr.png" alt=""> Français</a>
+                        <a href="/it/" hreflang="it" class="active"><img src="https://flagcdn.com/16x12/it.png" alt=""> Italiano</a>
+                        <a href="/pl/" hreflang="pl"><img src="https://flagcdn.com/16x12/pl.png" alt=""> Polski</a>
+                        <a href="/pt/" hreflang="pt"><img src="https://flagcdn.com/16x12/pt.png" alt=""> Português</a>
+                        <a href="/tr/" hreflang="tr"><img src="https://flagcdn.com/16x12/tr.png" alt=""> Türkçe</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="/it/">Azienda</a> &rsaquo; <a href="/it/blog/">Blog</a> &rsaquo; Perché lo "Zero Data Retention" non è del tutto sicuro
+        </div>
+
+        <header class="article-header">
+            <h1>Perché lo "Zero Data Retention" sulle API LLM cloud non è del tutto sicuro</h1>
+            <div class="article-meta">
+                Pubblicato il <strong>28 novembre 2026</strong> &middot; Aggiornato il <strong>29 novembre 2026</strong><br>
+                Di <a href="https://www.linkedin.com/in/ahmet-a-45a3763b6" rel="me noopener" target="_blank"><strong>Ahmet Akyuz</strong></a> &middot; ~11 min di lettura &middot; Analisi tecnica e di conformità
+            </div>
+        </header>
+
+        <div class="takeaways">
+            <h2>Punti chiave</h2>
+            <ul>
+                <li>Un'etichetta Zero Data Retention (ZDR) è una dichiarazione di politica contrattuale del fornitore che serve la richiesta. Non è una garanzia tecnica su ogni endpoint dietro quel fornitore.</li>
+                <li>In una catena di routing a più passaggi, un fornitore può inoltrare una richiesta a un altro fornitore. Il router non controlla, e non può osservare pienamente, ciò che accade dopo che la richiesta lo ha lasciato.</li>
+                <li>Rimuovere i dati personali sull'hardware locale prima che raggiungano qualsiasi API cloud riduce l'ambito che un trasferimento, una valutazione o un accordo sul trattamento dei dati deve coprire.</li>
+            </ul>
+        </div>
+
+        <article class="article-body">
+
+            <p>
+                Nei flussi di lavoro aziendali di intelligenza artificiale, lo "Zero Data Retention" (ZDR) viene spesso trattato come una risposta completa alla privacy dei dati. Gli eventi del novembre 2026 hanno reso visibile un punto più semplice e strutturale: <strong>un'etichetta ZDR cloud è una promessa contrattuale, e una promessa copre solo la parte che l'ha fatta.</strong>
+            </p>
+
+            <p>
+                Quando i prompt attraversano un router API a più passaggi, un sub-responsabile a monte può inoltrare quel traffico a un altro endpoint, oppure estrarre e registrare i metadati della richiesta — compresi URL e indirizzi IP — per la scansione automatizzata delle minacce. Il router non può garantire ciò che non gestisce fisicamente.
+            </p>
+
+            <h2>Cosa è accaduto nell'incidente di routing del novembre 2026</h2>
+
+            <p>
+                Il 19 novembre 2026 i ricercatori di sicurezza di Dragos hanno pubblicato uno studio (<a href="https://explainx.ai/blog/openrouter-minimax-prompts-may-have-been-read-customer-email-november-2026" rel="noopener nofollow" target="_blank">fonte 4</a>) in cui hanno inserito token canarino unici — URL di test e credenziali esca che non esistono altrove — all'interno di prompt inviati a una serie di servizi di intelligenza artificiale. Se una parte avesse poi visitato un URL o usato una credenziale, la visita avrebbe potuto essere ricondotta al prompt che la trasportava.
+            </p>
+
+            <p>
+                I risultati sono stati riportati in dettaglio da Malwarebytes il 24 novembre e da PrivacyAffairs il 21 novembre. Il quadro coerente emerso da questi resoconti è stato:
+            </p>
+
+            <ol class="steps">
+                <li><strong>Accesso ritardato.</strong> Gli URL di test inseriti nei prompt destinati a un fornitore di modelli sono stati visitati molto tempo dopo la conclusione delle richieste: l'intervallo riportato va da circa <strong>due a cinque giorni</strong> (40–130 ore). Il ritardo si è verificato sia che il fornitore servisse la richiesta direttamente, sia che un terzo la inoltrasse.</li>
+                <li><strong>Inoltro, non hosting.</strong> Diversi fornitori hanno comunicato al servizio di routing di aver <strong>inoltrato</strong> le richieste in arrivo al fornitore del modello invece di servire i modelli sulla propria infrastruttura isolata.</li>
+                <li><strong>La spiegazione del fornitore stesso.</strong> Il 24 novembre MiniMax ha pubblicato <a href="https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124" rel="noopener nofollow" target="_blank">una dichiarazione</a>: il monitoraggio di sicurezza registrava <strong>solo indirizzi IP e URL</strong> delle richieste inoltrate — non i corpi completi di richiesta o risposta — e i suoi stessi agenti hanno poi sondato quegli URL durante un'analisi automatizzata. MiniMax ha dichiarato di aver disattivato il meccanismo, cancellato gli URL registrati e di non aver trovato indizi che il contenuto dei prompt o le risposte siano stati divulgati a terzi. Dato decisivo: il sistema era <strong>attivo per impostazione predefinita</strong> e l'attività ha incluso richieste contrassegnate come Zero Data Retention.</li>
+            </ol>
+
+            <p>
+                L'annuncio pubblico del servizio di routing del 22 novembre ha confermato l'incidente e illustrato la sua risposta: ha <strong>rimosso tre fornitori</strong>, ha <strong>rimosso 125 endpoint dall'idoneità ZDR</strong> (alcuni per precauzione) e ha informato tutti i clienti potenzialmente interessati. Ha inoltre dichiarato che i risultati non mostravano alcuna violazione dei propri sistemi.
+            </p>
+
+            <div class="callout">
+                <strong>Un punto merita attenzione.</strong> Il rapporto Dragos non ha nominato il fornitore del modello. Il nome è diventato pubblico attraverso la comunicazione ai clienti del servizio di routing e la dichiarazione del fornitore stesso. Qualsiasi riassunto che attribuisca il risultato a un fornitore specifico dovrebbe indicare su quale di questi documenti si basa.
+            </div>
+
+            <h3>La controargomentazione</h3>
+
+            <p>
+                Il resoconto di MiniMax e i tempi degli accessi osservati non combaciano bene. MiniMax descrive una catena di sicurezza che registrava gli URL e poi li sondava durante un'analisi automatizzata; gli accessi rilevati da Dragos sono arrivati <em>giorni</em> dopo le richieste, e un link è stato aperto oltre tre settimane più tardi. Lo schema è coerente con materiale conservato e riletto secondo un calendario, e più difficile da conciliare con un controllo che gira mentre una richiesta è in corso. Un secondo punto è probatorio, non interpretativo: MiniMax afferma che il contenuto dei prompt non è stato conservato, mentre Dragos riferisce che un link segreto è emerso in una chat interna; se il prompt completo non fosse stato conservato da qualche parte, quel link non sarebbe stato disponibile per la condivisione. Queste domande restano aperte e sono annotate qui anziché risolte. La verifica indipendente poggia per ora sulla pubblicazione del fornitore, sulle comunicazioni del servizio di routing e sulle prove di Dragos.
+            </p>
+
+            <h2>Il divario di conformità: promessa di policy contro controllo architetturale</h2>
+
+            <p>
+                Ai sensi del UK GDPR e del GDPR UE, un titolare del trattamento è tenuto per legge a conoscere e autorizzare chi tratta i suoi dati a valle. L'<strong>Art. 28(2)</strong> vieta a un responsabile del trattamento di incaricare un altro responsabile senza l'autorizzazione scritta preventiva, specifica o generale, del titolare; l'<strong>Art. 28(4)</strong> impone di applicare gli stessi obblighi di protezione dei dati a quel sub-responsabile mediante contratto. In una catena di routing, questo è esattamente il passaggio che l'incidente ha esposto: un fornitore ha agito come responsabile del trattamento e poi ha inoltrato la richiesta a un'altra parte. Un interruttore nella dashboard del sito di un fornitore non assolve la responsabilità del titolare.
+            </p>
+
+            <p>
+                Il quadro californiano non usa la stessa architettura di consenso, ma la questione operativa è simile. Il CCPA, modificato dal CPRA, riconosce ai consumatori il diritto di sapere cosa viene raccolto e perché, il diritto alla cancellazione, il diritto alla rettifica e il diritto di limitare l'uso e la divulgazione di informazioni personali sensibili. A questi diritti risponde l'impresa che raccoglie i dati, il che significa che deve essere in grado di descrivere l'intero percorso compiuto dai dati — non solo il primo fornitore.
+            </p>
+
+            <p>
+                Nessuna di queste normative impone l'oscuramento locale. Ciò che impongono è un trasferimento lecito e il controllo sui responsabili del trattamento. L'oscuramento è un modo per ridurre fin dall'inizio la quantità di dati che deve essere trasferita lecitamente.
+            </p>
+
+            <p>
+                Un accordo sul trattamento dei dati (DPA) fornisce un rimedio legale <em>dopo</em> un incidente. Non impedisce fisicamente l'intercettazione o la registrazione in transito. Le due misure rispondono a domande diverse: il DPA risponde a "chi è responsabile", l'architettura risponde a "cosa può raggiungere chi".
+            </p>
+
+            <h2>Due approcci, a confronto</h2>
+
+            <p>
+                Per studi legali, organizzazioni sanitarie e team di sicurezza aziendale, la scelta pratica non è tra "IA cloud" e "nessuna IA". È tra affidarsi a un'etichetta e ridurre i dati che attraversano il confine. La tabella seguente confronta i due approcci sulle dimensioni emerse in questo incidente.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimensione</th>
+                            <th>API LLM cloud (con etichetta ZDR)</th>
+                            <th class="doxudel-header">Oscuramento locale pre-cloud (Doxudel)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dove finiscono i dati personali grezzi</td>
+                            <td>Escono dal confine della rete locale nel momento in cui un documento viene incollato in un'interfaccia cloud.</td>
+                            <td class="doxudel-col">L'elaborazione dei documenti non lascia mai il dispositivo; gli identificatori vengono rimossi prima che qualsiasi cosa venga inviata a un modello cloud.</td>
+                        </tr>
+                        <tr>
+                            <td>Esposizione a valle</td>
+                            <td>Il traffico può essere inoltrato ad API a monte, e il router non può controllare cosa fanno quegli endpoint.</td>
+                            <td class="doxudel-col">L'elaborazione dei documenti non inoltra documenti a nessun endpoint remoto.</td>
+                        </tr>
+                        <tr>
+                            <td>Gestione dei metadati</td>
+                            <td>Soggetta alle politiche di registrazione e scansione di ciascun fornitore.</td>
+                            <td class="doxudel-col">Diagnostica e feedback opzionali sono disattivati per impostazione predefinita e, se attivati, non inviano contenuti dei documenti.</td>
+                        </tr>
+                        <tr>
+                            <td>Posizione normativa</td>
+                            <td>Richiede valutazioni d'impatto sui trasferimenti e verifiche dei fornitori per ogni passaggio.</td>
+                            <td class="doxudel-col">Progettato per supportare obiettivi di conformità UK GDPR / DPA restringendo i dati che lasciano il dispositivo; per gli acquirenti statunitensi, rimuove i campi sensibili prima che raggiungano l'impresa che dovrebbe rispondere dei diritti CCPA.</td>
+                        </tr>
+                        <tr>
+                            <td>Gestione dei file statici</td>
+                            <td>Dipende dalla politica di cancellazione del fornitore dopo l'inferenza.</td>
+                            <td class="doxudel-col">L'output PDF viene ricostruito da immagini di pagina; le aree oscurate non contengono testo recuperabile.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Come funziona in pratica l'oscuramento pre-cloud</h2>
+
+            <p>
+                L'<strong>oscuramento pre-cloud</strong> è un flusso di lavoro che rimuove identificatori personali e aziendali dai documenti sull'hardware locale <em>prima</em> che tali documenti vengano caricati su un modello cloud come ChatGPT, Claude o Gemini. Invece di chiedere a un server esterno di dimenticare i dati sensibili a posteriori, il file originale viene trasformato in un input privo di identificatori sulla macchina che lo ha creato.
+            </p>
+
+            <p>
+                Vectixore sviluppa Doxudel esattamente come questo livello per ambienti Windows. La sua architettura è volutamente ristretta:
+            </p>
+
+            <ol class="steps">
+                <li><strong>Pacchetti di regole deterministiche per 19 paesi.</strong> Doxudel analizza i documenti offline usando espressioni regolari e regole di checksum per individuare identificatori strutturati — IBAN, codici fiscali nazionali, Social Security Number, numeri di carta di credito e dati del passaporto — per i formati di 19 paesi. L'estrazione deterministica significa che per queste classi è un checksum a decidere l'esito, non un modello linguistico.</li>
+                <li><strong>Riconoscimento delle entità sul dispositivo.</strong> Per PDF scansionati, immagini e testo non strutturato, Doxudel abbina l'OCR integrato a un modello NER ottimizzato per CPU e disponibile come componente standard, per identificare nomi, organizzazioni e indirizzi contestuali. Per questo passaggio non viene chiamata nessuna API cloud.</li>
+                <li><strong>Oscuramento fail-closed.</strong> Doxudel oscura ciò su cui regole e modello concordano e tratta una corrispondenza ambigua in modo prudente anziché lasciarla passare silenziosamente. Per i PDF, l'output viene ricostruito da immagini di pagina, così che le aree oscurate non contengano testo recuperabile.</li>
+            </ol>
+
+            <h2>Ciò che questo approccio non pretende</h2>
+
+            <p>
+                Qualsiasi strumento di oscuramento che si presenti come completo sta sopravvalutando ciò che il rilevamento può fare. I limiti fanno parte della specifica, non di una nota a piè di pagina:
+            </p>
+
+            <ul class="limits">
+                <li><strong>Il rilevamento è probabilistico; l'output deve essere verificato.</strong> L'OCR può perdere testo in scansioni di bassa qualità e un modello può non individuare un'entità che un essere umano noterebbe.</li>
+                <li><strong>L'oscuramento non è una decisione di conformità.</strong> Uno strumento non decide se un documento è conforme e non fornisce consulenza legale.</li>
+                <li><strong>"Offline" richiede una definizione precisa.</strong> L'elaborazione dei documenti avviene offline, sul dispositivo. I controlli di licenza e gli aggiornamenti possono richiedere una connessione, e l'applicazione conserva una cache locale della licenza tra un controllo e l'altro.</li>
+                <li><strong>Livello di testo del PDF.</strong> Una pagina PDF viene ricostruita da un'immagine di pagina, quindi l'output porta un nuovo livello di testo invece di quello originale. Solo le parole non oscurate restano selezionabili; le aree oscurate sono immagine, non testo. Quanto del livello originale venga sostituito dipende da quanto del documento è stato oscurato.</li>
+            </ul>
+
+            <p>
+                Questi limiti sono dichiarati perché un'affermazione di sicurezza che non può essere misurata non è un'affermazione di sicurezza. Le cifre misurate alla base — corpus, configurazione e data — sono pubblicate separatamente nella documentazione del prodotto. È anche il motivo per cui la tabella comparativa sopra riguarda <em>dove vanno i dati</em>, e non un punteggio di rilevamento.
+            </p>
+
+            <h2>Costruire flussi di lavoro di IA sull'architettura, non sulla fiducia</h2>
+
+            <p>
+                L'incidente del novembre 2026 non è stato un sofisticato attacco zero-day. È stata una conseguenza prevedibile di un'infrastruttura cloud opaca e a più passaggi, e del fatto di leggere un'etichetta di policy come una garanzia ingegneristica.
+            </p>
+
+            <p>
+                Man mano che le pipeline di IA diventano più complesse, la privacy non può basarsi sulla fiducia in ogni sub-responsabile non visibile della catena. Sanificare i documenti localmente prima dell'ingestione cloud non elimina la necessità della dovuta diligenza: riduce la quantità di dati che la dovuta diligenza deve proteggere.
+            </p>
+
+        </article>
+
+        <section class="faq">
+            <h2>Domande frequenti</h2>
+
+            <h3>Un'etichetta Zero Data Retention garantisce che i prompt non vengano registrati?</h3>
+            <p>No. Un'etichetta ZDR è una dichiarazione di politica contrattuale del fornitore che serve la richiesta. In una catena di routing a più passaggi, un fornitore può inoltrare la richiesta a un altro endpoint, e il router non può osservare ciò che accade dopo che la richiesta lo ha lasciato.</p>
+
+            <h3>Cosa è accaduto nell'incidente di routing LLM del novembre 2026?</h3>
+            <p>I ricercatori di sicurezza hanno inserito URL di test unici nei prompt e hanno rilevato che tali URL sono stati visitati da 40 a 130 ore dopo le richieste. I fornitori hanno riferito che alcune richieste erano state inoltrate a un fornitore di modelli invece di essere servite su infrastruttura isolata, e il fornitore del modello ha riferito che i suoi strumenti di sicurezza avevano registrato e sondato URL provenienti da richieste inoltrate.</p>
+
+            <h3>L'oscuramento locale pre-cloud sostituisce un accordo sul trattamento dei dati?</h3>
+            <p>No. Un accordo sul trattamento dei dati è uno strumento legale che si applica dopo che un trasferimento è avvenuto. L'oscuramento locale rimuove i dati personali prima del trasferimento, il che riduce l'ambito che un accordo sul trattamento deve coprire. Le due misure sono complementari, non intercambiabili.</p>
+
+            <h3>Il CCPA della California richiede l'oscuramento locale?</h3>
+            <p>No. Il CCPA, modificato dal CPRA, riconosce ai consumatori i diritti di sapere, cancellare, rettificare e limitare l'uso di informazioni personali sensibili. Non prescrive come un'impresa debba raggiungere questo risultato. L'oscuramento locale aiuta restringendo i campi sensibili che un'impresa raccoglierebbe altrimenti e di cui dovrebbe rendere conto.</p>
+
+            <h3>Quali sono i limiti degli strumenti di oscuramento locale?</h3>
+            <p>Il rilevamento è probabilistico; l'output deve essere verificato, perché l'OCR può perdere testo. Uno strumento di oscuramento non decide se un documento è conforme e non fornisce consulenza legale.</p>
+        </section>
+
+        <section class="sources">
+            <h2>Fonti</h2>
+            <ol>
+                <li>OpenRouter, <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" rel="noopener nofollow" target="_blank">"Data Processing Incidents on Inference Providers"</a>, 22 novembre 2026.</li>
+                                <li>MiniMax, <a href="https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124" rel="noopener nofollow" target="_blank">"Update on URL Access in Forwarded API Requests"</a>, 24 November 2026. Il resoconto del fornitore stesso.</li><li>Malwarebytes, Danny Bradbury, <a href="https://www.malwarebytes.com/blog/ai/2026/11/researchers-planted-secrets-in-ai-prompts-attackers-found-them" rel="noopener nofollow" target="_blank">"Researchers planted secrets in AI prompts. Attackers found them"</a>, 24 novembre 2026.</li>
+                <li>PrivacyAffairs, Laura Bede, <a href="https://www.privacyaffairs.com/openrouter-minimax-prompts/" rel="noopener nofollow" target="_blank">"OpenRouter Warns Prompts Sent to MiniMax Models May Have Been Read"</a>, 21 novembre 2026.</li>
+                                <li>Dragos, HD Moore, <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" rel="noopener nofollow" target="_blank">"Three breaches, endless leaks: Your AI supply chain needs canaries"</a>, 19 novembre 2026. Lo studio primario.</li><li>explainx.ai, Yash Thakker, <a href="https://explainx.ai/blog/openrouter-minimax-prompts-may-have-been-read-customer-email-november-2026" rel="noopener nofollow" target="_blank">"OpenRouter Warns MiniMax Prompts May Have Been Read"</a>, 21 novembre 2026, aggiornato il 24 novembre 2026 con la dichiarazione del fornitore.</li>
+            </ol>
+        </section>
+
+        <div class="cta-box">
+            <h2>Dove si inserisce l'oscuramento pre-cloud nel tuo flusso di lavoro</h2>
+            <p>
+                Doxudel funziona offline su Windows e produce un rapporto di oscuramento che puoi allegare a una DPIA (valutazione d'impatto sulla protezione dei dati). È distribuito tramite il Microsoft Store, con un mese di prova gratuita.
+            </p>
+            <a href="/it/doxudel.html" class="cta-btn">Scopri come funziona Doxudel &rarr;</a>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="/it/about.html">Chi siamo</a> &bull;
+                <a href="/it/blog/">Blog</a> &bull;
+                <a href="/it/privacy.html">Informativa privacy</a> &bull;
+                <a href="/it/terms.html">Condizioni</a> &bull;
+                <a href="mailto:info@vectixore.com">Supporto</a>
+            </div>
+            <strong>VECTIXORE LTD</strong><br>
+            Registrata in Inghilterra e Galles | N. società: <strong>16999592</strong> | Registrazione ICO: <strong>ZC087615</strong><br>
+            71-75, Shelton Street, Covent Garden, London, WC2H 9JQ, Regno Unito
+        </footer>
+    </main>
+
+    <script src="/assets/consent.js" defer></script>
+</body>
+</html>

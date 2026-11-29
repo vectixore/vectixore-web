@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="canonical" href="https://vectixore.com/es/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="en" href="https://vectixore.com/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="de" href="https://vectixore.com/de/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="fr" href="https://vectixore.com/fr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="tr" href="https://vectixore.com/tr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="es" href="https://vectixore.com/es/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="it" href="https://vectixore.com/it/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="pt" href="https://vectixore.com/pt/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="pl" href="https://vectixore.com/pl/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="x-default" href="https://vectixore.com/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+
+    <!-- GTM: gated behind consent (activated by assets/consent.js after "Accept all") -->
+    <script type="text/plain" data-cookiecategory="analytics">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MXJQJRXG');</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zero Data Retention en LLM cloud: no del todo segura</title>
+    <meta name="description" content="Una etiqueta ZDR vincula solo el primer salto, no cada subprocesador. Qué mostró el incidente de enrutamiento de 2026 y qué exigen el artículo 28 del RGPD y la CCPA.">
+    <meta name="author" content="Ahmet Akyuz">
+    <meta name="keywords" content="zero data retention, ZDR, enrutamiento LLM, redacción PII, RGPD artículo 28, CCPA, redacción en el dispositivo, soberanía de datos">
+    <link rel="alternate" type="application/rss+xml" title="Vectixore Blog" href="https://vectixore.com/blog/feed.xml" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Por qué la retención cero de datos en las API de LLM en la nube no es totalmente segura: lecciones del incidente de enrutamiento de noviembre de 2026",
+      "description": "Una etiqueta de retención cero de datos es una promesa contractual sobre el primer salto, no una garantía técnica que cubra a los subprocesadores posteriores. Un análisis arquitectónico de la exposición al artículo 28 del RGPD y a la CCPA para los equipos que envían documentos a la IA en la nube.",
+      "image": "https://vectixore.com/assets/og-image.png",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-29",
+      "inLanguage": "es",
+      "keywords": ["zero data retention", "ZDR", "enrutamiento LLM", "redacción PII", "RGPD artículo 28", "CCPA", "redacción en el dispositivo", "soberanía de datos"],
+      "author": {
+        "@type": "Person",
+        "name": "Ahmet Akyuz",
+        "url": "https://vectixore.com/about.html",
+        "sameAs": ["https://www.linkedin.com/in/ahmet-a-45a3763b6"]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Vectixore LTD",
+        "url": "https://vectixore.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://vectixore.com/assets/og-image.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://vectixore.com/es/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html"
+      },
+      "about": [
+        { "@type": "Thing", "name": "Retención cero de datos" },
+        { "@type": "Thing", "name": "Enrutamiento de API de LLM" },
+        { "@type": "Thing", "name": "Protección de datos" },
+        { "@type": "Legislation", "name": "EU General Data Protection Regulation", "legislationIdentifier": "Regulation (EU) 2016/679" },
+        { "@type": "Legislation", "name": "California Consumer Privacy Act", "legislationIdentifier": "Cal. Civ. Code § 1798.100" }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Una etiqueta de retención cero de datos garantiza que las indicaciones no se registren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Una etiqueta ZDR es una declaración de política contractual del proveedor que atiende la solicitud. En una cadena de enrutamiento con varios saltos, un proveedor puede reenviar la solicitud a otro punto final, y el enrutador no puede observar lo que ocurre después de que la solicitud lo abandona."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué ocurrió en el incidente de enrutamiento de LLM de noviembre de 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Investigadores de seguridad insertaron URL de prueba únicas en las indicaciones y descubrieron que se accedió a esas URL entre 40 y 130 horas después de las solicitudes. Los proveedores informaron de que algunas solicitudes se reenviaron a un proveedor de modelos en lugar de atenderse en infraestructura aislada, y el proveedor de modelos informó de que sus herramientas de seguridad habían registrado y sondeado URL de solicitudes reenviadas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La redacción local previa a la nube sustituye a un acuerdo de tratamiento de datos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Un acuerdo de tratamiento de datos es un instrumento jurídico que se aplica después de que se haya producido una transferencia. La redacción local elimina los datos personales antes de la transferencia, lo que reduce el alcance que debe cubrir un acuerdo de tratamiento. Las dos medidas son complementarias, no intercambiables."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La CCPA de California exige la redacción local?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La CCPA, modificada por la CPRA, otorga a los consumidores derechos a saber, eliminar, corregir y limitar el uso de información personal sensible. No prescribe cómo debe lograrlo una empresa. La redacción local ayuda a reducir los campos sensibles que, de otro modo, una empresa tendría que recopilar y justificar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuáles son los límites de las herramientas de redacción local?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La detección es probabilística y el OCR puede pasar por alto texto, por lo que la salida debe revisarse. Una herramienta de redacción no decide si un documento es conforme y no presta asesoramiento jurídico."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <meta property="og:title" content="Por qué la retención cero de datos en las API de LLM en la nube no es totalmente segura">
+    <meta property="og:description" content="Una etiqueta de retención cero de datos vincula el primer salto, no a cada subprocesador. Lo que mostró el incidente de enrutamiento de LLM de noviembre de 2026.">
+    <meta property="og:image" content="https://vectixore.com/assets/og-image.png?v=2">
+    <meta property="og:url" content="https://vectixore.com/es/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:type" content="article">
+    <meta property="article:author" content="https://www.linkedin.com/in/ahmet-a-45a3763b6">
+    <meta property="article:published_time" content="2026-11-28T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-29T00:00:00+00:00">
+    <meta property="article:tag" content="Zero Data Retention">
+    <meta property="article:tag" content="Enrutamiento LLM">
+    <meta property="article:tag" content="Redacción PII">
+    <meta property="article:tag" content="RGPD artículo 28">
+    <meta property="article:tag" content="CCPA">
+    <meta property="article:tag" content="Soberanía de datos">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="https://vectixore.com/assets/favicon.ico?v=2">
+    <link rel="icon" type="image/png" href="https://vectixore.com/assets/favicon.png?v=2">
+
+    <style>
+        :root {
+            --bg: #121212;
+            --card: #1a1a1a;
+            --card-subtle: #202020;
+            --text: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #0066FF;
+            --accent-hover: #3385ff;
+            --border: #2a2a2a;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .nav-bar { width: 100%; border-bottom: 1px solid var(--border); background: rgba(18, 18, 18, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; z-index: 100; }
+        .nav-content { max-width: 1100px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { font-weight: 800; color: #fff; font-size: 1.1rem; text-decoration: none; letter-spacing: 0.5px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; margin-left: 20px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #4d94ff; }
+        .lang-switch { position: relative; display: inline-block; margin-left: 20px; }
+        .lang-switch summary { list-style: none; cursor: pointer; color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+        .lang-switch summary::-webkit-details-marker { display: none; }
+        .lang-switch summary:hover { color: #4d94ff; }
+        .lang-switch img { width: 16px; height: 12px; display: block; border-radius: 2px; }
+        .lang-menu { position: absolute; right: 0; top: 150%; background: #1a1a1a; border: 1px solid var(--border); border-radius: 8px; padding: 6px 0; min-width: 175px; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+        .lang-menu a { display: flex; align-items: center; gap: 8px; padding: 8px 14px; color: var(--text-muted); font-size: 0.9rem; text-decoration: none; margin: 0; white-space: nowrap; }
+        .lang-menu a:hover { background: rgba(0,102,255,0.1); color: #4d94ff; }
+        .lang-menu a.active { color: #4d94ff; }
+
+        .container { max-width: 780px; width: 100%; padding: 120px 20px 40px; margin: 0 auto; box-sizing: border-box; }
+
+        .breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px; }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .article-header { margin-bottom: 35px; }
+        .article-header h1 { font-size: 2.6rem; color: #fff; margin: 0 0 16px 0; font-weight: 800; letter-spacing: -1px; line-height: 1.2; }
+        .article-meta { font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border); padding-bottom: 18px; line-height: 1.7; }
+        .article-meta strong { color: var(--text); }
+        .article-meta a { color: var(--accent); text-decoration: none; }
+        .article-meta a:hover { text-decoration: underline; }
+
+        .article-body { font-size: 1.05rem; line-height: 1.75; color: #d6d9de; }
+        .article-body h2 { font-size: 1.65rem; color: #fff; margin: 45px 0 18px 0; border-left: 3px solid var(--accent); padding-left: 16px; letter-spacing: -0.4px; }
+        .article-body h3 { font-size: 1.2rem; color: #fff; margin: 32px 0 12px 0; }
+        .article-body p { margin: 0 0 18px 0; }
+        .article-body a { color: var(--accent); text-decoration: none; }
+        .article-body a:hover { text-decoration: underline; }
+        .article-body strong { color: #fff; }
+
+        .takeaways { background: var(--card-subtle); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 28px; margin-bottom: 40px; }
+        .takeaways h2 { font-size: 1.05rem; color: #fff; margin: 0 0 14px 0; border: none; padding: 0; text-transform: uppercase; letter-spacing: 0.06em; }
+        .takeaways ul { list-style: none; padding: 0; margin: 0; }
+        .takeaways li { position: relative; padding-left: 22px; margin-bottom: 10px; color: #d6d9de; font-size: 0.98rem; line-height: 1.6; }
+        .takeaways li::before { content: '›'; color: var(--accent); position: absolute; left: 0; font-weight: bold; font-size: 1.1rem; line-height: 1; }
+
+        .limits { list-style: none; padding: 0; margin: 0 0 22px 0; }
+        .limits li { position: relative; padding-left: 22px; margin-bottom: 12px; color: #d6d9de; line-height: 1.7; }
+        .limits li::before { content: '›'; color: var(--accent); position: absolute; left: 0; font-weight: bold; font-size: 1.1rem; line-height: 1; }
+        .limits li strong { color: #fff; }
+
+        .table-wrapper { overflow-x: auto; margin: 25px 0 30px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border); padding: 12px 14px; text-align: left; vertical-align: top; }
+        thead th { background: var(--card-subtle); color: #fff; font-weight: 600; }
+        tbody td { color: var(--text-muted); line-height: 1.55; }
+        tbody td:first-child { color: var(--text); font-weight: 500; }
+        tbody tr td.doxudel-col { color: #d6d9de; background: rgba(0,102,255,0.06); }
+
+        ol.steps { padding-left: 22px; margin: 0 0 18px 0; }
+        ol.steps li { margin-bottom: 14px; color: #d6d9de; line-height: 1.7; }
+        ol.steps li strong { color: #fff; }
+
+        .callout { background: var(--card-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin: 30px 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.65; }
+        .callout strong { color: #fff; }
+
+        .faq { margin-top: 45px; }
+        .faq h2 { font-size: 1.3rem; color: #fff; margin: 0 0 20px 0; border-left: 3px solid var(--accent); padding-left: 16px; font-weight: 700; letter-spacing: -0.3px; }
+        .faq h3 { font-size: 1.05rem; color: #fff; margin: 0 0 8px 0; font-weight: 600; }
+        .faq p { margin: 0 0 22px 0; font-size: 0.98rem; line-height: 1.7; color: #d6d9de; }
+
+        .sources { margin-top: 45px; }        .sources h2 { font-size: 1.3rem; color: #fff; margin: 0 0 14px 0; border-left: 3px solid var(--accent); padding-left: 16px; }
+        .sources ol { padding-left: 22px; margin: 0; }
+        .sources li { margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+        .sources a { color: var(--accent); text-decoration: none; }
+        .sources a:hover { text-decoration: underline; }
+
+        .cta-box { margin-top: 50px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; text-align: center; }
+        .cta-box h2 { font-size: 1.35rem; color: #fff; margin: 0 0 12px 0; }
+        .cta-box p { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 22px 0; line-height: 1.6; }
+        .cta-btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 12px 26px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; transition: background 0.2s; }
+        .cta-btn:hover { background: var(--accent-hover); }
+
+        .footer { margin-top: 80px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 40px; padding-bottom: 40px; text-align: center; line-height: 1.8; }
+        .footer-links { margin-bottom: 20px; }
+        .footer a { color: var(--text-muted); text-decoration: none; margin: 0 10px; transition: color 0.2s; }
+        .footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .container { padding-top: 100px; }
+            .article-header h1 { font-size: 1.85rem; }
+            .article-body { font-size: 1rem; }
+            .article-body h2 { font-size: 1.35rem; }
+            .nav-content { flex-wrap: wrap; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="/es/" class="nav-brand">VECTIXORE LTD</a>
+            <div class="nav-links">
+                <a href="/es/">Empresa</a>
+                <a href="/es/doxudel.html">Doxudel</a>
+                <a href="/es/blog/" class="active">Blog</a>
+                <a href="/es/about.html">Sobre nosotros</a>
+                
+                <details class="lang-switch">
+                    <summary><img src="https://flagcdn.com/16x12/es.png" alt="ES"> ES ▾</summary>
+                    <div class="lang-menu">
+                        <a href="/de/" hreflang="de"><img src="https://flagcdn.com/16x12/de.png" alt=""> Deutsch</a>
+                        <a href="/" hreflang="en"><img src="https://flagcdn.com/16x12/gb.png" alt=""> English</a>
+                        <a href="/es/" hreflang="es" class="active"><img src="https://flagcdn.com/16x12/es.png" alt=""> Español</a>
+                        <a href="/fr/" hreflang="fr"><img src="https://flagcdn.com/16x12/fr.png" alt=""> Français</a>
+                        <a href="/it/" hreflang="it"><img src="https://flagcdn.com/16x12/it.png" alt=""> Italiano</a>
+                        <a href="/pl/" hreflang="pl"><img src="https://flagcdn.com/16x12/pl.png" alt=""> Polski</a>
+                        <a href="/pt/" hreflang="pt"><img src="https://flagcdn.com/16x12/pt.png" alt=""> Português</a>
+                        <a href="/tr/" hreflang="tr"><img src="https://flagcdn.com/16x12/tr.png" alt=""> Türkçe</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="/es/">Empresa</a> &rsaquo; <a href="/es/blog/">Blog</a> &rsaquo; Por qué la "retención cero de datos" no es totalmente segura
+        </div>
+
+        <header class="article-header">
+            <h1>Por qué la "retención cero de datos" en las API de LLM en la nube no es totalmente segura</h1>
+            <div class="article-meta">
+                Publicado el <strong>28 de noviembre de 2026</strong> &middot; Actualizado el <strong>29 de noviembre de 2026</strong><br>
+                Por <a href="https://www.linkedin.com/in/ahmet-a-45a3763b6" rel="me noopener" target="_blank"><strong>Ahmet Akyuz</strong></a> &middot; ~11 min de lectura &middot; Análisis de ingeniería y cumplimiento
+            </div>
+        </header>
+
+        <div class="takeaways">
+            <h2>Puntos clave</h2>
+            <ul>
+                <li>Una etiqueta de retención cero de datos (ZDR) es una declaración de política contractual del proveedor que atiende la solicitud. No es una garantía técnica sobre cada punto final que hay detrás de ese proveedor.</li>
+                <li>En una cadena de enrutamiento con varios saltos, un proveedor puede reenviar una solicitud a otro proveedor. El enrutador no controla, ni puede observar por completo, lo que ocurre después de que la solicitud lo abandona.</li>
+                <li>Eliminar los datos personales en el hardware local antes de que lleguen a cualquier API en la nube reduce el alcance que debe cubrir una transferencia, una evaluación o un acuerdo de tratamiento.</li>
+            </ul>
+        </div>
+
+        <article class="article-body">
+
+            <p>
+                En los flujos de trabajo de IA empresarial, la "retención cero de datos" (ZDR) se suele tratar como una respuesta completa a la privacidad de los datos. Los acontecimientos de noviembre de 2026 dejaron visible un punto más simple y estructural: <strong>una etiqueta ZDR en la nube es una promesa contractual, y una promesa solo cubre a la parte que la hizo.</strong>
+            </p>
+
+            <p>
+                Cuando las indicaciones pasan por un enrutador de API con varios saltos, un subprocesador anterior puede reenviar ese tráfico a otro punto final, o extraer y registrar metadatos de la solicitud —incluidas URL y direcciones IP— para el escaneo automatizado de amenazas. El enrutador no puede garantizar aquello que no opera físicamente.
+            </p>
+
+            <h2>Qué ocurrió en el incidente de enrutamiento de noviembre de 2026</h2>
+
+            <p>
+                El 19 de noviembre de 2026, investigadores de seguridad de Dragos publicaron un estudio (<a href="https://explainx.ai/blog/openrouter-minimax-prompts-may-have-been-read-customer-email-november-2026" rel="noopener nofollow" target="_blank">fuente 4</a>) en el que insertaron tokens canario únicos —URL de prueba y credenciales señuelo que no existen en ningún otro lugar— dentro de indicaciones enviadas a diversos servicios de IA. Si alguna parte visitaba posteriormente una URL o utilizaba una credencial, la visita podía rastrearse hasta la indicación que la contenía.
+            </p>
+
+            <p>
+                Malwarebytes informó de los hallazgos en detalle el 24 de noviembre y PrivacyAffairs el 21 de noviembre. La imagen coherente en esos informes fue la siguiente:
+            </p>
+
+            <ol class="steps">
+                <li><strong>Acceso diferido.</strong> Se consultaron las URL de prueba insertadas en indicaciones destinadas a un proveedor de modelos bastante después de terminar las solicitudes: el intervalo reportado va de unos <strong>dos a cinco días</strong> (40–130 horas). El retraso se dio tanto si el proveedor atendió la solicitud directamente como si un tercero la reenvió.</li>
+                <li><strong>Reenvío, no alojamiento.</strong> Varios proveedores dijeron al servicio de enrutamiento que habían <strong>reenviado</strong> las solicitudes entrantes al proveedor de modelos en lugar de atender los modelos en su propia infraestructura aislada.</li>
+                <li><strong>La explicación del propio proveedor.</strong> El 24 de noviembre, MiniMax publicó <a href="https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124" rel="noopener nofollow" target="_blank">una declaración</a>: su supervisión de seguridad registraba <strong>solo direcciones IP y URL</strong> de las solicitudes reenviadas —no los cuerpos completos de solicitud o respuesta— y después sus propios agentes sondearon esas URL durante un análisis automatizado. MiniMax dijo haber desactivado el mecanismo, borrado las URL registradas y no haber encontrado indicios de que el contenido de las indicaciones o las respuestas llegara a terceros. Dato decisivo: el sistema estaba <strong>activado por defecto</strong> y la actividad incluyó solicitudes marcadas como Zero Data Retention.</li>
+            </ol>
+
+            <p>
+                El anuncio público del servicio de enrutamiento del 22 de noviembre confirmó el incidente y expuso su respuesta: <strong>retiró a tres proveedores</strong>, <strong>eliminó 125 puntos finales de la elegibilidad ZDR</strong> (algunos como medida de precaución) y notificó a todos los clientes potencialmente afectados. También declaró que los hallazgos no mostraban ninguna brecha en sus propios sistemas.
+            </p>
+
+            <div class="callout">
+                <strong>Un punto merece atención.</strong> El informe de Dragos no nombró al proveedor de modelos. El nombre se hizo público a través del aviso a clientes del servicio de enrutamiento y de la propia declaración del proveedor. Cualquier resumen que atribuya el hallazgo a un proveedor concreto debe indicar en cuál de esos documentos se basa.
+            </div>
+
+            <h3>El contraargumento</h3>
+
+            <p>
+                El relato de MiniMax y el calendario de los accesos observados encajan mal. MiniMax describe una cadena de seguridad que registraba URL y luego las sondeaba durante un análisis automatizado; los accesos que registró Dragos llegaron <em>días</em> después de las solicitudes, y un enlace se abrió más de tres semanas más tarde. Ese patrón encaja con material almacenado que se relee según un calendario, y es más difícil de conciliar con una comprobación que se ejecuta mientras una solicitud está en curso. Un segundo punto es probatorio, no interpretativo: MiniMax afirma que el contenido de las indicaciones no se conservó, mientras que Dragos informa de que un enlace secreto apareció en un chat interno; si la indicación completa no se hubiera guardado en algún sitio, ese enlace no habría estado disponible para compartirlo. Estas preguntas quedan abiertas y se consignan aquí en lugar de resolverse. La verificación independiente descansa por ahora en la publicación del proveedor, los avisos del servicio de enrutamiento y las pruebas de Dragos.
+            </p>
+
+            <h2>La brecha de cumplimiento: promesa de política frente a control arquitectónico</h2>
+
+            <p>
+                Según el UK GDPR y el EU GDPR, un responsable del tratamiento está legalmente obligado a conocer y autorizar quién trata sus datos en etapas posteriores. El <strong>artículo 28(2)</strong> prohíbe que un encargado del tratamiento recurra a otro encargado sin la autorización previa, específica o general, por escrito del responsable; el <strong>artículo 28(4)</strong> exige que se impongan por contrato las mismas obligaciones de protección de datos a ese subprocesador. En una cadena de enrutamiento, ese es exactamente el paso que expuso este incidente: un proveedor actuó como encargado y luego reenvió la solicitud a otra parte. Un interruptor en el panel de un proveedor no exime al responsable de su propia responsabilidad.
+            </p>
+
+            <p>
+                El marco de California no utiliza la misma arquitectura de consentimiento, pero la pregunta operativa es similar. La CCPA, modificada por la CPRA, otorga a los consumidores el derecho a saber qué se recopila y por qué, el derecho a eliminar, el derecho a corregir y el derecho a limitar el uso y la divulgación de información personal sensible. Esos derechos los responde la empresa que recopila los datos, lo que significa que debe poder describir todo el recorrido que hacen los datos, no solo el primer proveedor.
+            </p>
+
+            <p>
+                Ninguna de estas normas exige la redacción local. Lo que exigen es una transferencia lícita y control sobre los encargados del tratamiento. La redacción es una forma de reducir la cantidad de datos que deben transferirse lícitamente en primer lugar.
+            </p>
+
+            <p>
+                Un acuerdo de tratamiento de datos (DPA) ofrece recurso legal <em>después</em> de un incidente. No impide físicamente la interceptación ni el registro durante el tránsito. Las dos medidas responden a preguntas distintas: el DPA responde a "quién es responsable", la arquitectura responde a "qué puede llegar a quién".
+            </p>
+
+            <h2>Dos enfoques, comparados</h2>
+
+            <p>
+                Para despachos jurídicos, organizaciones sanitarias y equipos de seguridad empresarial, la elección práctica no está entre "IA en la nube" y "sin IA". Está entre confiar en una etiqueta y reducir los datos que cruzan la frontera. La siguiente tabla compara las dos posturas en las dimensiones que afloraron en este incidente.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimensión</th>
+                            <th>API de LLM en la nube (con etiqueta ZDR)</th>
+                            <th class="doxudel-header">Redacción previa a la nube sin conexión (Doxudel)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Adónde van los datos personales en bruto</td>
+                            <td>Salen de la frontera de la red local en el momento en que se pega un documento en una interfaz en la nube.</td>
+                            <td class="doxudel-col">El procesamiento de documentos nunca sale de su dispositivo; los identificadores se eliminan antes de enviar nada a un modelo en la nube.</td>
+                        </tr>
+                        <tr>
+                            <td>Exposición en etapas posteriores</td>
+                            <td>El tráfico puede reenviarse a API anteriores, y el enrutador no puede controlar lo que hacen esos puntos finales.</td>
+                            <td class="doxudel-col">El procesamiento de documentos no reenvía documentos a ningún punto final remoto.</td>
+                        </tr>
+                        <tr>
+                            <td>Tratamiento de metadatos</td>
+                            <td>Sujeto a las políticas de registro y escaneo de cada proveedor.</td>
+                            <td class="doxudel-col">Los diagnósticos y comentarios opcionales están desactivados por defecto y, si se activan, no envían contenido de documentos.</td>
+                        </tr>
+                        <tr>
+                            <td>Postura regulatoria</td>
+                            <td>Requiere evaluaciones de impacto de las transferencias y auditorías de proveedores para cada salto.</td>
+                            <td class="doxudel-col">Diseñado para respaldar objetivos de cumplimiento de UK GDPR / DPA reduciendo los datos que salen del dispositivo; para los compradores de EE. UU., elimina los campos sensibles antes de que lleguen a la empresa que tendría obligaciones conforme a la CCPA.</td>
+                        </tr>
+                        <tr>
+                            <td>Tratamiento de archivos estáticos</td>
+                            <td>Depende de la política de eliminación del proveedor tras la inferencia.</td>
+                            <td class="doxudel-col">La salida PDF se reconstruye a partir de imágenes de página; las zonas enmascaradas no contienen texto recuperable.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Cómo funciona en la práctica la redacción previa a la nube</h2>
+
+            <p>
+                La <strong>redacción previa a la nube</strong> es un flujo de trabajo que elimina los identificadores personales y corporativos de los documentos en el hardware local <em>antes</em> de que esos documentos se suban a un modelo en la nube como ChatGPT, Claude o Gemini. En lugar de pedir a un servidor externo que olvide los datos sensibles a posteriori, el archivo sin tratar se transforma en una entrada sin identificadores en la máquina que lo creó.
+            </p>
+
+            <p>
+                Vectixore desarrolla Doxudel precisamente como esa capa para entornos Windows. Su arquitectura es deliberadamente acotada:
+            </p>
+
+            <ol class="steps">
+                <li><strong>Paquetes de reglas deterministas en 19 países.</strong> Doxudel escanea documentos sin conexión mediante expresiones regulares y reglas de suma de verificación matemática para detectar identificadores estructurados —IBAN, identificadores fiscales nacionales, números de la Seguridad Social, números de tarjeta de crédito y datos de pasaporte— en formatos de 19 países. La extracción determinista significa que, para estas clases, es una suma de verificación la que decide el resultado, no un modelo de lenguaje.</li>
+                <li><strong>Reconocimiento de entidades en el dispositivo.</strong> Para PDF escaneados, imágenes y texto no estructurado, Doxudel combina OCR integrado con un modelo NER estándar optimizado para CPU para identificar nombres, organizaciones y direcciones contextuales. No se llama a ninguna API en la nube para este paso.</li>
+                <li><strong>Enmascarado conservador (fail-closed).</strong> Doxudel enmascara aquello en lo que coinciden las reglas y el modelo, y ante una coincidencia ambigua elige enmascarar en lugar de dejar que pase en silencio. Para los PDF, la salida se reconstruye a partir de imágenes de página, de modo que las zonas enmascaradas no contienen texto recuperable.</li>
+            </ol>
+
+            <h2>Lo que este enfoque no afirma</h2>
+
+            <p>
+                Cualquier herramienta de redacción que se presente como completa está exagerando lo que la detección puede hacer. Los límites forman parte de la especificación, no son una nota a pie de página:
+            </p>
+
+            <ul class="limits">
+                <li><strong>La detección es probabilística; la salida debe revisarse.</strong> El OCR puede pasar por alto texto en escaneos de baja calidad, y un modelo puede pasar por alto una entidad que una persona detectaría.</li>
+                <li><strong>La redacción no es una decisión de cumplimiento.</strong> Una herramienta no decide si un documento es conforme y no presta asesoramiento jurídico.</li>
+                <li><strong>"Sin conexión" necesita una definición precisa.</strong> El procesamiento de documentos funciona sin conexión y permanece en el dispositivo. Las comprobaciones de licencia y las actualizaciones pueden requerir conexión, y la aplicación mantiene una caché local de licencia entre comprobaciones.</li>
+                <li><strong>Capa de texto del PDF.</strong> Una página PDF se reconstruye a partir de una imagen de página, de modo que la salida lleva una capa de texto nueva y no la original. Solo las palabras no enmascaradas siguen siendo seleccionables; las zonas enmascaradas son imagen, no texto. Qué parte de la capa original se sustituye depende de qué parte del documento se enmascaró.</li>
+            </ul>
+
+            <p>
+                Estos límites se declaran porque una afirmación de seguridad que no se puede medir no es una afirmación de seguridad. Las cifras medidas que los sustentan —corpus, configuración y fecha— se publican por separado en la documentación del producto. También es la razón por la que la tabla comparativa anterior trata de <em>adónde van los datos</em>, y no de una puntuación de detección.
+            </p>
+
+            <h2>Construir flujos de trabajo de IA sobre arquitectura, no sobre confianza</h2>
+
+            <p>
+                El incidente de noviembre de 2026 no fue un ataque de día cero sofisticado. Fue una consecuencia previsible de una infraestructura en la nube opaca y con varios saltos, y de leer una etiqueta de política como si fuera una garantía de ingeniería.
+            </p>
+
+            <p>
+                A medida que las canalizaciones de IA se vuelven más complejas, la privacidad no puede descansar en confiar en cada subprocesador no visible de la cadena. Depurar los documentos localmente antes de la ingesta en la nube no elimina la necesidad de la debida diligencia: reduce la cantidad de datos que la debida diligencia tiene que proteger.
+            </p>
+
+        </article>
+
+        <section class="faq">
+            <h2>Preguntas frecuentes</h2>
+
+            <h3>¿Una etiqueta de retención cero de datos garantiza que las indicaciones no se registren?</h3>
+            <p>No. Una etiqueta ZDR es una declaración de política contractual del proveedor que atiende la solicitud. En una cadena de enrutamiento con varios saltos, un proveedor puede reenviar la solicitud a otro punto final, y el enrutador no puede observar lo que ocurre después de que la solicitud lo abandona.</p>
+
+            <h3>¿Qué ocurrió en el incidente de enrutamiento de LLM de noviembre de 2026?</h3>
+            <p>Investigadores de seguridad insertaron URL de prueba únicas en las indicaciones y descubrieron que se accedió a esas URL entre 40 y 130 horas después de las solicitudes. Los proveedores informaron de que algunas solicitudes se reenviaron a un proveedor de modelos en lugar de atenderse en infraestructura aislada, y el proveedor de modelos informó de que sus herramientas de seguridad habían registrado y sondeado URL de solicitudes reenviadas.</p>
+
+            <h3>¿La redacción local previa a la nube sustituye a un acuerdo de tratamiento de datos?</h3>
+            <p>No. Un acuerdo de tratamiento de datos es un instrumento jurídico que se aplica después de que se haya producido una transferencia. La redacción local elimina los datos personales antes de la transferencia, lo que reduce el alcance que debe cubrir un acuerdo de tratamiento. Las dos medidas son complementarias, no intercambiables.</p>
+
+            <h3>¿La CCPA de California exige la redacción local?</h3>
+            <p>No. La CCPA, modificada por la CPRA, otorga a los consumidores derechos a saber, eliminar, corregir y limitar el uso de información personal sensible. No prescribe cómo debe lograrlo una empresa. La redacción local ayuda a reducir los campos sensibles que, de otro modo, una empresa tendría que recopilar y justificar.</p>
+
+            <h3>¿Cuáles son los límites de las herramientas de redacción local?</h3>
+            <p>La detección es probabilística y el OCR puede pasar por alto texto, por lo que la salida debe revisarse. Una herramienta de redacción no decide si un documento es conforme y no presta asesoramiento jurídico.</p>
+        </section>
+
+        <section class="sources">
+            <h2>Fuentes</h2>
+            <ol>
+                <li>OpenRouter, <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" rel="noopener nofollow" target="_blank">"Data Processing Incidents on Inference Providers"</a>, 22 de noviembre de 2026.</li>
+                                <li>MiniMax, <a href="https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124" rel="noopener nofollow" target="_blank">"Update on URL Access in Forwarded API Requests"</a>, 24 November 2026. El relato del propio proveedor.</li><li>Malwarebytes, Danny Bradbury, <a href="https://www.malwarebytes.com/blog/ai/2026/11/researchers-planted-secrets-in-ai-prompts-attackers-found-them" rel="noopener nofollow" target="_blank">"Researchers planted secrets in AI prompts. Attackers found them"</a>, 24 de noviembre de 2026.</li>
+                <li>PrivacyAffairs, Laura Bede, <a href="https://www.privacyaffairs.com/openrouter-minimax-prompts/" rel="noopener nofollow" target="_blank">"OpenRouter Warns Prompts Sent to MiniMax Models May Have Been Read"</a>, 21 de noviembre de 2026.</li>
+                                <li>Dragos, HD Moore, <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" rel="noopener nofollow" target="_blank">"Three breaches, endless leaks: Your AI supply chain needs canaries"</a>, 19 de noviembre de 2026. El estudio primario.</li><li>explainx.ai, Yash Thakker, <a href="https://explainx.ai/blog/openrouter-minimax-prompts-may-have-been-read-customer-email-november-2026" rel="noopener nofollow" target="_blank">"OpenRouter Warns MiniMax Prompts May Have Been Read"</a>, 21 de noviembre de 2026, actualizado el 24 de noviembre de 2026 con la declaración del proveedor.</li>
+            </ol>
+        </section>
+
+        <div class="cta-box">
+            <h2>Dónde encaja la redacción previa a la nube en su flujo de trabajo</h2>
+            <p>
+                Doxudel funciona sin conexión en Windows y produce un informe de redacción que puede adjuntar a una DPIA. Se distribuye a través de Microsoft Store, con un mes de prueba gratuita.
+            </p>
+            <a href="/es/doxudel.html" class="cta-btn">Vea cómo funciona Doxudel &rarr;</a>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="/es/about.html">Sobre nosotros</a> &bull;
+                <a href="/es/blog/">Blog</a> &bull;
+                <a href="/es/privacy.html">Privacidad</a> &bull;
+                <a href="/es/terms.html">Términos</a> &bull;
+                <a href="mailto:info@vectixore.com">Soporte</a>
+            </div>
+            <strong>VECTIXORE LTD</strong><br>
+            Registered in England &amp; Wales | Company No: <strong>16999592</strong> | ICO Registration: <strong>ZC087615</strong><br>
+            71-75, Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom
+        </footer>
+    </main>
+
+    <script src="/assets/consent.js" defer></script>
+</body>
+</html>

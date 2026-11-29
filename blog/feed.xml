@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+    <title>Vectixore Blog</title>
+    <link>https://vectixore.com/blog/</link>
+    <description>Engineering notes from Vectixore LTD on on-device AI privacy, document redaction, verification systems, and data-protection architecture.</description>
+    <language>en-GB</language>
+    <atom:link href="https://vectixore.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+        <title>Why "Zero Data Retention" on Cloud LLM APIs Isn't Totally Secure</title>
+        <link>https://vectixore.com/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html</link>
+        <guid>https://vectixore.com/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html</guid>
+        <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+        <description>A Zero Data Retention label is a contractual promise about the first hop, not a technical guarantee covering downstream sub-processors. What the November 2026 LLM routing incident showed about cloud inference, and how local pre-cloud redaction narrows what leaves the device.</description>
+        <author>info@vectixore.com (Ahmet Akyuz)</author>
+        <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Ahmet Akyuz</dc:creator>
+        <category>Data Protection</category>
+        <category>AI Infrastructure</category>
+    </item>
+</channel>
+</rss>

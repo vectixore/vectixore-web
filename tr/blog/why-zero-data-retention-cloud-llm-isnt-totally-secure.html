@@ -1,0 +1,506 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="canonical" href="https://vectixore.com/tr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="en" href="https://vectixore.com/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="de" href="https://vectixore.com/de/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="fr" href="https://vectixore.com/fr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="tr" href="https://vectixore.com/tr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="es" href="https://vectixore.com/es/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="it" href="https://vectixore.com/it/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="pt" href="https://vectixore.com/pt/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="pl" href="https://vectixore.com/pl/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+    <link rel="alternate" hreflang="x-default" href="https://vectixore.com/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html" />
+
+    <!-- GTM: gated behind consent (activated by assets/consent.js after "Accept all") -->
+    <script type="text/plain" data-cookiecategory="analytics">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MXJQJRXG');</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud LLM'lerde Zero Data Retention neden tamamen güvenli değil</title>
+    <meta name="description" content="ZDR etiketi ilk atlamayı bağlar, her alt sağlayıcıyı bağlamaz. Kasım 2026 yönlendirme olayının gösterdiği ve GDPR Madde 28 ile CCPA'nın gerektirdiği.">
+    <meta name="author" content="Ahmet Akyuz">
+    <meta name="keywords" content="zero data retention, ZDR, LLM yönlendirme, PII redaksiyonu, GDPR Madde 28, CCPA, cihaz üzerinde redaksiyon, veri egemenliği">
+    <link rel="alternate" type="application/rss+xml" title="Vectixore Blog" href="https://vectixore.com/blog/feed.xml" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Cloud LLM API'lerinde Zero Data Retention neden tamamen güvenli değil: Kasım 2026 yönlendirme olayından dersler",
+      "description": "Sıfır veri saklama etiketi, ilk atlama hakkında sözleşmesel bir vaattir; alt akıştaki alt sağlayıcıları kapsayan teknik bir garanti değildir. Belgelerini bulut yapay zekâsına gönderen ekipler için GDPR Madde 28 ve CCPA maruziyetinin mimari analizi.",
+      "image": "https://vectixore.com/assets/og-image.png",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-29",
+      "inLanguage": "tr",
+      "keywords": ["zero data retention", "ZDR", "LLM yönlendirme", "PII redaksiyonu", "GDPR Madde 28", "CCPA", "cihaz üzerinde redaksiyon", "veri egemenliği"],
+      "author": {
+        "@type": "Person",
+        "name": "Ahmet Akyuz",
+        "url": "https://vectixore.com/about.html",
+        "sameAs": ["https://www.linkedin.com/in/ahmet-a-45a3763b6"]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Vectixore LTD",
+        "url": "https://vectixore.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://vectixore.com/assets/og-image.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://vectixore.com/tr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html"
+      },
+      "about": [
+        { "@type": "Thing", "name": "Zero Data Retention" },
+        { "@type": "Thing", "name": "LLM API yönlendirmesi" },
+        { "@type": "Thing", "name": "Veri koruması" },
+        { "@type": "Legislation", "name": "EU General Data Protection Regulation", "legislationIdentifier": "Regulation (EU) 2016/679" },
+        { "@type": "Legislation", "name": "California Consumer Privacy Act", "legislationIdentifier": "Cal. Civ. Code § 1798.100" }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Zero Data Retention etiketi istemlerin kaydedilmediğini garanti eder mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. ZDR etiketi, isteği sunan sağlayıcının yaptığı sözleşmesel bir politika beyanıdır. Çok atlamalı bir yönlendirme zincirinde bir sağlayıcı isteği başka bir uç noktaya iletebilir ve yönlendirici, istek kendisinden çıktıktan sonra ne olduğunu gözlemleyemez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kasım 2026 LLM yönlendirme olayında ne oldu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Güvenlik araştırmacıları istemlerin içine benzersiz test URL'leri yerleştirdi ve bu URL'lere isteklerden 40 ile 130 saat sonra erişildiğini buldu. Sağlayıcılar bazı isteklerin izole altyapıda sunulmak yerine bir model sağlayıcısına iletildiğini bildirdi; model sağlayıcısı da güvenlik araçlarının iletilen isteklerdeki URL'leri kaydettiğini ve taradığını bildirdi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yerel bulut öncesi maskeleme bir veri işleme sözleşmesinin yerini tutar mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Veri işleme sözleşmesi, aktarım gerçekleştikten sonra uygulanan hukuki bir araçtır. Yerel maskeleme kişisel verileri aktarımdan önce kaldırır ve bir işleme sözleşmesinin kapsaması gereken alanı daraltır. İki önlem birbirini tamamlar; birbirinin yerine geçmez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kaliforniya'nın CCPA'sı yerel maskeleme zorunluluğu getirir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. CPRA ile değiştirilen CCPA, tüketicilere bilme, silme, düzeltme ve hassas kişisel bilgilerin kullanımını sınırlama hakları verir. Bir işletmenin bunu nasıl başaracağını şart koşmaz. Yerel maskeleme, işletmenin aksi hâlde toplaması ve hesabını vermesi gereken hassas alanları daraltarak yardımcı olur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yerel maskeleme araçlarının sınırları nelerdir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tespit olasılıksaldır ve OCR metni kaçırabilir; bu nedenle çıktı gözden geçirilmelidir. Bir maskeleme aracı bir belgenin uyumlu olup olmadığına karar vermez ve hukuki görüş sunmaz."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <meta property="og:title" content="Cloud LLM API'lerinde Zero Data Retention neden tamamen güvenli değil">
+    <meta property="og:description" content="Sıfır veri saklama etiketi ilk atlamayı bağlar, her alt sağlayıcıyı bağlamaz. Kasım 2026 LLM yönlendirme olayının gösterdiği.">
+    <meta property="og:image" content="https://vectixore.com/assets/og-image.png?v=2">
+    <meta property="og:url" content="https://vectixore.com/tr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="article">
+    <meta property="article:author" content="https://www.linkedin.com/in/ahmet-a-45a3763b6">
+    <meta property="article:published_time" content="2026-11-28T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-29T00:00:00+00:00">
+    <meta property="article:tag" content="Zero Data Retention">
+    <meta property="article:tag" content="LLM Yönlendirme">
+    <meta property="article:tag" content="PII Redaksiyonu">
+    <meta property="article:tag" content="GDPR Madde 28">
+    <meta property="article:tag" content="CCPA">
+    <meta property="article:tag" content="Veri Egemenliği">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="https://vectixore.com/assets/favicon.ico?v=2">
+    <link rel="icon" type="image/png" href="https://vectixore.com/assets/favicon.png?v=2">
+
+    <style>
+        :root {
+            --bg: #121212;
+            --card: #1a1a1a;
+            --card-subtle: #202020;
+            --text: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #0066FF;
+            --accent-hover: #3385ff;
+            --border: #2a2a2a;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .nav-bar { width: 100%; border-bottom: 1px solid var(--border); background: rgba(18, 18, 18, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; z-index: 100; }
+        .nav-content { max-width: 1100px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { font-weight: 800; color: #fff; font-size: 1.1rem; text-decoration: none; letter-spacing: 0.5px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; margin-left: 20px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #4d94ff; }
+        .lang-switch { position: relative; display: inline-block; margin-left: 20px; }
+        .lang-switch summary { list-style: none; cursor: pointer; color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+        .lang-switch summary::-webkit-details-marker { display: none; }
+        .lang-switch summary:hover { color: #4d94ff; }
+        .lang-switch img { width: 16px; height: 12px; display: block; border-radius: 2px; }
+        .lang-menu { position: absolute; right: 0; top: 150%; background: #1a1a1a; border: 1px solid var(--border); border-radius: 8px; padding: 6px 0; min-width: 175px; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+        .lang-menu a { display: flex; align-items: center; gap: 8px; padding: 8px 14px; color: var(--text-muted); font-size: 0.9rem; text-decoration: none; margin: 0; white-space: nowrap; }
+        .lang-menu a:hover { background: rgba(0,102,255,0.1); color: #4d94ff; }
+        .lang-menu a.active { color: #4d94ff; }
+
+        .container { max-width: 780px; width: 100%; padding: 120px 20px 40px; margin: 0 auto; box-sizing: border-box; }
+
+        .breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px; }
+        .breadcrumb a { color: var(--text-muted); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent); }
+
+        .article-header { margin-bottom: 35px; }
+        .article-header h1 { font-size: 2.6rem; color: #fff; margin: 0 0 16px 0; font-weight: 800; letter-spacing: -1px; line-height: 1.2; }
+        .article-meta { font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border); padding-bottom: 18px; line-height: 1.7; }
+        .article-meta strong { color: var(--text); }
+        .article-meta a { color: var(--accent); text-decoration: none; }
+        .article-meta a:hover { text-decoration: underline; }
+
+        .article-body { font-size: 1.05rem; line-height: 1.75; color: #d6d9de; }
+        .article-body h2 { font-size: 1.65rem; color: #fff; margin: 45px 0 18px 0; border-left: 3px solid var(--accent); padding-left: 16px; letter-spacing: -0.4px; }
+        .article-body h3 { font-size: 1.2rem; color: #fff; margin: 32px 0 12px 0; }
+        .article-body p { margin: 0 0 18px 0; }
+        .article-body a { color: var(--accent); text-decoration: none; }
+        .article-body a:hover { text-decoration: underline; }
+        .article-body strong { color: #fff; }
+
+        .takeaways { background: var(--card-subtle); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 28px; margin-bottom: 40px; }
+        .takeaways h2 { font-size: 1.05rem; color: #fff; margin: 0 0 14px 0; border: none; padding: 0; text-transform: uppercase; letter-spacing: 0.06em; }
+        .takeaways ul { list-style: none; padding: 0; margin: 0; }
+        .takeaways li { position: relative; padding-left: 22px; margin-bottom: 10px; color: #d6d9de; font-size: 0.98rem; line-height: 1.6; }
+        .takeaways li::before { content: '›'; color: var(--accent); position: absolute; left: 0; font-weight: bold; font-size: 1.1rem; line-height: 1; }
+
+        .limits { list-style: none; padding: 0; margin: 0 0 22px 0; }
+        .limits li { position: relative; padding-left: 22px; margin-bottom: 12px; color: #d6d9de; line-height: 1.7; }
+        .limits li::before { content: '›'; color: var(--accent); position: absolute; left: 0; font-weight: bold; font-size: 1.1rem; line-height: 1; }
+        .limits li strong { color: #fff; }
+
+        .table-wrapper { overflow-x: auto; margin: 25px 0 30px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border); padding: 12px 14px; text-align: left; vertical-align: top; }
+        thead th { background: var(--card-subtle); color: #fff; font-weight: 600; }
+        tbody td { color: var(--text-muted); line-height: 1.55; }
+        tbody td:first-child { color: var(--text); font-weight: 500; }
+        tbody tr td.doxudel-col { color: #d6d9de; background: rgba(0,102,255,0.06); }
+
+        ol.steps { padding-left: 22px; margin: 0 0 18px 0; }
+        ol.steps li { margin-bottom: 14px; color: #d6d9de; line-height: 1.7; }
+        ol.steps li strong { color: #fff; }
+
+        .callout { background: var(--card-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin: 30px 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.65; }
+        .callout strong { color: #fff; }
+
+        .faq { margin-top: 45px; }
+        .faq h2 { font-size: 1.3rem; color: #fff; margin: 0 0 20px 0; border-left: 3px solid var(--accent); padding-left: 16px; font-weight: 700; letter-spacing: -0.3px; }
+        .faq h3 { font-size: 1.05rem; color: #fff; margin: 0 0 8px 0; font-weight: 600; }
+        .faq p { margin: 0 0 22px 0; font-size: 0.98rem; line-height: 1.7; color: #d6d9de; }
+
+        .sources { margin-top: 45px; }        .sources h2 { font-size: 1.3rem; color: #fff; margin: 0 0 14px 0; border-left: 3px solid var(--accent); padding-left: 16px; }
+        .sources ol { padding-left: 22px; margin: 0; }
+        .sources li { margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+        .sources a { color: var(--accent); text-decoration: none; }
+        .sources a:hover { text-decoration: underline; }
+
+        .cta-box { margin-top: 50px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; text-align: center; }
+        .cta-box h2 { font-size: 1.35rem; color: #fff; margin: 0 0 12px 0; }
+        .cta-box p { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 22px 0; line-height: 1.6; }
+        .cta-btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 12px 26px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; transition: background 0.2s; }
+        .cta-btn:hover { background: var(--accent-hover); }
+
+        .footer { margin-top: 80px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 40px; padding-bottom: 40px; text-align: center; line-height: 1.8; }
+        .footer-links { margin-bottom: 20px; }
+        .footer a { color: var(--text-muted); text-decoration: none; margin: 0 10px; transition: color 0.2s; }
+        .footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .container { padding-top: 100px; }
+            .article-header h1 { font-size: 1.85rem; }
+            .article-body { font-size: 1rem; }
+            .article-body h2 { font-size: 1.35rem; }
+            .nav-content { flex-wrap: wrap; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="/tr/" class="nav-brand">VECTIXORE LTD</a>
+            <div class="nav-links">
+                <a href="/tr/">Kurumsal</a>
+                <a href="/tr/doxudel.html">Doxudel</a>
+                <a href="/tr/blog/" class="active">Blog</a>
+                <a href="/tr/about.html">Hakkımızda</a>
+                
+                <details class="lang-switch">
+                    <summary><img src="https://flagcdn.com/16x12/tr.png" alt="TR"> TR ▾</summary>
+                    <div class="lang-menu">
+                        <a href="/de/" hreflang="de"><img src="https://flagcdn.com/16x12/de.png" alt=""> Deutsch</a>
+                        <a href="/" hreflang="en"><img src="https://flagcdn.com/16x12/gb.png" alt=""> English</a>
+                        <a href="/es/" hreflang="es"><img src="https://flagcdn.com/16x12/es.png" alt=""> Español</a>
+                        <a href="/fr/" hreflang="fr"><img src="https://flagcdn.com/16x12/fr.png" alt=""> Français</a>
+                        <a href="/it/" hreflang="it"><img src="https://flagcdn.com/16x12/it.png" alt=""> Italiano</a>
+                        <a href="/pl/" hreflang="pl"><img src="https://flagcdn.com/16x12/pl.png" alt=""> Polski</a>
+                        <a href="/pt/" hreflang="pt"><img src="https://flagcdn.com/16x12/pt.png" alt=""> Português</a>
+                        <a href="/tr/" hreflang="tr" class="active"><img src="https://flagcdn.com/16x12/tr.png" alt=""> Türkçe</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="/tr/">Kurumsal</a> &rsaquo; <a href="/tr/blog/">Blog</a> &rsaquo; "Zero Data Retention" neden tamamen güvenli değil
+        </div>
+
+        <header class="article-header">
+            <h1>Cloud LLM API'lerinde "Zero Data Retention" neden tamamen güvenli değil</h1>
+            <div class="article-meta">
+                Yayımlandı <strong>28 Kasım 2026</strong> &middot; Güncellendi <strong>29 Kasım 2026</strong><br>
+                Yazan <a href="https://www.linkedin.com/in/ahmet-a-45a3763b6" rel="me noopener" target="_blank"><strong>Ahmet Akyuz</strong></a> &middot; ~11 dk okuma &middot; Mühendislik ve uyum analizi
+            </div>
+        </header>
+
+        <div class="takeaways">
+            <h2>Öne çıkan noktalar</h2>
+            <ul>
+                <li>Sıfır Veri Saklama (ZDR) etiketi, isteği sunan sağlayıcının sözleşmesel politika beyanıdır. O sağlayıcının arkasındaki her uç nokta için teknik bir garanti değildir.</li>
+                <li>Çok atlamalı bir yönlendirme zincirinde bir sağlayıcı isteği başka bir satıcıya iletebilir. Yönlendirici, istek kendisinden çıktıktan sonra ne olduğunu kontrol etmez ve tam olarak gözlemleyemez.</li>
+                <li>Kişisel verileri herhangi bir bulut API'sine ulaşmadan önce yerel donanımda kaldırmak, bir aktarımın, bir değerlendirmenin veya bir işleme sözleşmesinin kapsaması gereken alanı daraltır.</li>
+            </ul>
+        </div>
+
+        <article class="article-body">
+
+            <p>
+                Kurumsal yapay zekâ iş akışlarında "Sıfır Veri Saklama" (Zero Data Retention, ZDR) çoğu zaman veri gizliliğine verilen tam bir yanıt olarak görülür. Kasım 2026 olayları daha basit ve yapısal bir noktayı görünür kıldı: <strong>bulut tarafındaki bir ZDR etiketi sözleşmesel bir vaattir ve bir vaat yalnızca onu veren tarafı kapsar.</strong>
+            </p>
+
+            <p>
+                İstemler çok atlamalı bir API yönlendiricisinden geçtiğinde, üst akıştaki bir alt sağlayıcı bu trafiği başka bir uç noktaya iletebilir veya otomatik tehdit taraması için istek meta verilerini — URL'ler ve IP adresleri dahil — çıkarıp kaydedebilir. Yönlendirici, fiziksel olarak işletmediği şeyi garanti edemez.
+            </p>
+
+            <h2>Kasım 2026 yönlendirme olayında ne oldu</h2>
+
+            <p>
+                19 Kasım 2026'da Dragos'taki güvenlik araştırmacıları, bir çalışma (<a href="https://explainx.ai/blog/openrouter-minimax-prompts-may-have-been-read-customer-email-november-2026" rel="noopener nofollow" target="_blank">kaynak 4</a>) yayımladı; bu çalışmada bir dizi yapay zekâ hizmetine gönderilen istemlerin içine benzersiz kanarya belirteçleri — başka hiçbir yerde bulunmayan test URL'leri ve yem kimlik bilgileri — yerleştirdikleri bir çalışma yayımladı. Daha sonra bir taraf bu URL'lerden birini ziyaret ederse veya bir kimlik bilgisini kullanırsa, bu erişim onu taşıyan isteme kadar izlenebiliyordu.
+            </p>
+
+            <p>
+                Bulgular 24 Kasım'da Malwarebytes, 21 Kasım'da PrivacyAffairs tarafından ayrıntılı olarak bildirildi. Bu raporlarda tutarlı biçimde görünen tablo şuydu:
+            </p>
+
+            <ol class="steps">
+                <li><strong>Gecikmeli erişim.</strong> Bir model sağlayıcısına yönelik istemlerin içine yerleştirilen test URL'lerine, istekler tamamlandıktan çok sonra erişildi — bildirilen aralık yaklaşık <strong>iki ila beş gün</strong> (40–130 saat). Bu gecikme, isteği sağlayıcının doğrudan sunması ya da bir üçüncü tarafın iletmesi durumunda da geçerliydi.</li>
+                <li><strong>Barındırma değil, iletme.</strong> Birkaç sağlayıcı, gelen istekleri kendi izole altyapılarında sunmak yerine model sağlayıcısına <strong>ilettiğini</strong> yönlendirme hizmetine bildirdi.</li>
+                <li><strong>Sağlayıcının kendi açıklaması.</strong> 24 Kasım'da MiniMax <a href="https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124" rel="noopener nofollow" target="_blank">bir açıklama</a> yayımladı: güvenlik izleme sistemi iletilen isteklerden <strong>yalnızca IP adreslerini ve URL'leri</strong> günlüğe kaydediyordu — istek veya yanıt gövdelerinin tamamını değil — ve kendi ajanları otomatik analiz sırasında bu URL'leri yokladı. MiniMax mekanizmayı kapattığını, kaydedilen URL'leri sildiğini ve istem içeriğinin ya da model yanıtlarının üçüncü taraflara ulaştığına dair kanıt bulamadığını bildirdi. Kritik nokta: sistem <strong>varsayılan olarak açıktı</strong> ve etkinlik Zero Data Retention işaretli istekleri de kapsıyordu.</li>
+            </ol>
+
+            <p>
+                Yönlendirme hizmetinin 22 Kasım'daki kamuya açık duyurusu olayı doğruladı ve yanıtını ortaya koydu: <strong>üç sağlayıcıyla çalışmayı sonlandırdı</strong>, <strong>125 uç noktanın ZDR uygunluğunu geri aldı</strong> (bazılarında önlem olarak) ve potansiyel olarak etkilenen tüm müşterilere bildirimde bulundu. Ayrıca kendi sistemlerinde bir ihlal bulunmadığını belirtti.
+            </p>
+
+            <div class="callout">
+                <strong>Bir nokta özen gerektiriyor.</strong> Dragos raporu model sağlayıcısının adını vermedi. Ad, yönlendirme hizmetinin müşteri bildirimi ve sağlayıcının kendi açıklamasıyla kamuya açık hâle geldi. Bulguyu belirli bir sağlayıcıya atfeden her özet, bu belgelerden hangisine dayandığını söylemelidir.
+            </div>
+
+            <h3>Karşı argüman</h3>
+
+            <p>
+                MiniMax'in anlatımı ile gözlenen erişimlerin zamanlaması kolay bağdaşmıyor. MiniMax, URL'leri günlüğe kaydedip bunları otomatik analiz sırasında sonradan yoklayan bir güvenlik hattı tarif ediyor; Dragos'un kaydettiği erişimler ise isteklerden <em>günler</em> sonra geldi, bir bağlantı üç haftadan uzun süre sonra açıldı. Bu tablo, depolanan malzemenin bir programa göre okunmasıyla uyuşuyor; istek uçuş hâlindeyken çalışan bir kontrolle bağdaştırmak daha zor. İkinci nokta yorum değil kanıtla ilgili: MiniMax istem içeriğinin saklanmadığını söylerken Dragos gizli bir bağlantının şirket içi bir sohbette ortaya çıktığını bildiriyor — istemin tamamı bir yerde saklanmamış olsaydı o bağlantı paylaşılamazdı. Bu sorular açık kalıyor ve burada çözülmek yerine kayda geçiriliyor. Bağımsız doğrulama şu an sağlayıcının açıklamasına, yönlendirme hizmetinin bildirimlerine ve Dragos'un kanıtlarına dayanıyor.
+            </p>
+
+            <h2>Uyum boşluğu: politika vaadi ile mimari kontrol arasındaki fark</h2>
+
+            <p>
+                UK GDPR ve EU GDPR kapsamında bir veri sorumlusu, verilerini alt akışta kimin işlediğini bilmek ve yetkilendirmekle hukuken yükümlüdür. <strong>Art. 28(2)</strong>, bir veri işleyicinin, veri sorumlusunun önceden özel veya genel yazılı yetkilendirmesi olmadan başka bir işleyici görevlendirmesini yasaklar; <strong>Art. 28(4)</strong> aynı veri koruma yükümlülüklerinin sözleşmeyle o alt sağlayıcıya da yüklenmesini gerektirir. Bir yönlendirme zincirinde bu olayın ortaya çıkardığı adım tam olarak buydu: bir sağlayıcı veri işleyici olarak davrandı, ardından isteği başka bir tarafa iletti. Bir sağlayıcının sitesindeki panel anahtarı, veri sorumlusunun kendi hesap verebilirliğini ortadan kaldırmaz.
+            </p>
+
+            <p>
+                Kaliforniya'nın çerçevesi aynı rıza mimarisini kullanmaz, ancak belirleyici soru benzerdir. CPRA ile değiştirilen CCPA, tüketicilere neyin ve neden toplandığını bilme hakkı, silme hakkı, düzeltme hakkı ve hassas kişisel bilgilerin kullanımını ve açıklanmasını sınırlama hakkı verir. Bu haklara, verileri toplayan işletme yanıt verir; bu da işletmenin verinin izlediği tüm yolu tanımlayabilmesi gerektiği anlamına gelir — yalnızca ilk sağlayıcıyı değil.
+            </p>
+
+            <p>
+                Bu mevzuatların hiçbiri yerel maskeleme zorunluluğu getirmez. Zorunlu kıldıkları şey hukuka uygun aktarım ve işleyiciler üzerinde kontroldür. Maskeleme, başlangıçta hukuka uygun biçimde aktarılması gereken veri miktarını azaltmanın bir yoludur.
+            </p>
+
+            <p>
+                Veri İşleme Sözleşmesi (Data Processing Agreement, DPA) bir olaydan <em>sonra</em> hukuki başvuru imkânı sağlar. Aktarım sırasında dinlemeyi veya kayıt tutmayı fiziksel olarak engellemez. İki önlem farklı sorulara yanıt verir: DPA "kim sorumlu" sorusuna, mimari "neyin kime ulaşabileceği" sorusuna yanıt verir.
+            </p>
+
+            <h2>İki yaklaşımın karşılaştırması</h2>
+
+            <p>
+                Hukuk büroları, sağlık kuruluşları ve kurumsal güvenlik ekipleri için pratik seçim "bulut yapay zekâsı" ile "yapay zekâ yok" arasında değildir. Bir etikete güvenmek ile sınırı geçen veriyi azaltmak arasındadır. Aşağıdaki tablo, bu olayda ortaya çıkan boyutlarda iki tutumu karşılaştırır.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Boyut</th>
+                            <th>Bulut LLM API'leri (ZDR etiketli)</th>
+                            <th class="doxudel-header">Çevrimdışı bulut öncesi maskeleme (Doxudel)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ham kişisel verinin gittiği yer</td>
+                            <td>Bir belge bulut arayüzüne yapıştırıldığı anda yerel ağ sınırını terk eder.</td>
+                            <td class="doxudel-col">Belge işleme cihazınızdan hiç ayrılmaz; tanımlayıcılar bir bulut modeline gönderilmeden önce kaldırılır.</td>
+                        </tr>
+                        <tr>
+                            <td>Alt akış maruziyeti</td>
+                            <td>Trafik üst akış API'lerine iletilabilir ve yönlendirici bu uç noktaların ne yaptığını kontrol edemez.</td>
+                            <td class="doxudel-col">Belge işleme, belgeleri herhangi bir uzak uç noktaya iletmez.</td>
+                        </tr>
+                        <tr>
+                            <td>Meta veri işleme</td>
+                            <td>Her sağlayıcının kendi kayıt ve tarama politikalarına tabidir.</td>
+                            <td class="doxudel-col">İsteğe bağlı tanılama ve geri bildirim varsayılan olarak kapalıdır; açıldığında belge içeriği göndermez.</td>
+                        </tr>
+                        <tr>
+                            <td>Düzenleyici duruş</td>
+                            <td>Her atlama için aktarım etki değerlendirmeleri ve satıcı denetimleri gerektirir.</td>
+                            <td class="doxudel-col">Cihazdan çıkan veriyi daraltarak UK GDPR / DPA uyum hedeflerini desteklemek üzere tasarlandı; ABD'li alıcılar için hassas alanları, CCPA haklarının muhatabı olacak işletmeye ulaşmadan önce kaldırır.</td>
+                        </tr>
+                        <tr>
+                            <td>Statik dosya işleme</td>
+                            <td>Çıkarım sonrası satıcının silme politikasına bağlıdır.</td>
+                            <td class="doxudel-col">PDF çıktısı sayfa görüntülerinden yeniden kurulur; maskelenen alanlarda geri çıkarılabilir metin bulunmaz.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Bulut öncesi maskeleme pratikte nasıl çalışır</h2>
+
+            <p>
+                <strong>Bulut öncesi maskeleme</strong>, belgeler bir bulut modeline (ChatGPT, Claude veya Gemini gibi) yüklenmeden <em>önce</em> kişisel ve kurumsal tanımlayıcıları yerel donanımda kaldıran bir iş akışıdır. Hassas veriyi sonradan unutmasını harici bir sunucudan istemek yerine, ham dosya oluşturulduğu makinede kimliksizleştirilmiş bir girdiye dönüştürülür.
+            </p>
+
+            <p>
+                Vectixore, Doxudel'i Windows ortamları için tam olarak bu katman olarak geliştiriyor. Mimarisi bilinçli olarak dardır:
+            </p>
+
+            <ol class="steps">
+                <li><strong>19 ülke için deterministik kural paketleri.</strong> Doxudel, yapılandırılmış tanımlayıcıları — IBAN'lar, ulusal vergi kimlikleri, Sosyal Güvenlik Numaraları, kredi kartı numaraları ve pasaport bilgileri — 19 ülke formatı için yakalamak üzere belgeleri çevrimdışı olarak düzenli ifadeler ve matematiksel sağlama toplamı kurallarıyla tarar. Deterministik çıkarım, bu sınıflarda sonucu bir dil modelinin değil bir sağlama toplamının belirlediği anlamına gelir.</li>
+                <li><strong>Cihaz üzerinde varlık tanıma.</strong> Taranmış PDF'ler, görüntüler ve yapılandırılmamış metinler için Doxudel, gömülü OCR'ı CPU için optimize edilmiş hazır bir NER modeliyle eşleştirerek bağlamsal adları, kuruluşları ve adresleri belirler. Bu adım için bulut API'si çağrılmaz.</li>
+                <li><strong>Fail-closed maskeleme.</strong> Doxudel, kuralların ve modelin anlaştığı alanları maskeler ve belirsiz bir eşleşmeyi sessizce geçirmek yerine temkinli biçimde ele alır. PDF çıktısı sayfa görüntülerinden yeniden kurulur; maskelenen alanlarda geri çıkarılabilir metin bulunmaz.</li>
+            </ol>
+
+            <h2>Bu yaklaşımın iddia etmediği şeyler</h2>
+
+            <p>
+                Kendini eksiksiz sunan her maskeleme aracı, tespitin yapabileceklerini abartıyor demektir. Sınırlar bir dipnot değil, şartnamenin parçasıdır:
+            </p>
+
+            <ul class="limits">
+                <li><strong>Tespit olasılıksaldır.</strong> OCR düşük kaliteli taramalarda metni kaçırabilir ve bir model, bir insanın yakalayacağı bir varlığı kaçırabilir. Çıktı gözden geçirilmelidir.</li>
+                <li><strong>Maskeleme bir uyum kararı değildir.</strong> Bir araç, bir belgenin uyumlu olup olmadığına karar vermez ve hukuki görüş sunmaz.</li>
+                <li><strong>"Çevrimdışı"nın kesin bir tanımı gerekir.</strong> Belge işleme cihazınızdan hiç ayrılmaz. Lisans kontrolleri ve güncellemeler bağlantı gerektirebilir ve uygulama kontroller arasında yerel bir lisans önbelleği tutar.</li>
+                <li><strong>PDF metin katmanı.</strong> PDF sayfası bir sayfa görüntüsünden yeniden kurulur; çıktı özgün katman yerine yeni bir metin katmanı taşır. Yalnızca maskelenmemiş kelimeler seçilebilir kalır; maskelenen bölgeler metin değil görüntüdür. Özgün katmanın ne kadarının yer değiştirdiği, belgenin ne kadarının maskelendiğine bağlıdır.</li>
+            </ul>
+
+            <p>
+                Bu sınırlar, ölçülemeyen bir güvenlik iddiasının güvenlik iddiası olmadığı için yazılıyor. Bunların arkasındaki ölçümler — korpus, yapılandırma ve tarih — ürün belgelerinde ayrıca yayımlanır. Karşılaştırma tablosunun bir tespit skorunu değil <em>verinin nereye gittiğini</em> anlatmasının nedeni de budur.
+            </p>
+
+            <h2>Yapay zekâ iş akışlarını güvene değil mimariye dayandırmak</h2>
+
+            <p>
+                Kasım 2026 olayı karmaşık bir zero-day saldırısı değildi. Opak, çok atlamalı bulut altyapısının ve bir politika etiketini mühendislik garantisi olarak okumanın öngörülebilir bir sonucuydu.
+            </p>
+
+            <p>
+                Yapay zekâ boru hatları karmaşıklaştıkça gizlilik, zincirdeki her görünmez alt sağlayıcıya güvenmeye dayanamaz. Belgeleri buluta alınmadan önce yerelde temizlemek, durum tespiti ihtiyacını ortadan kaldırmaz — durum tespitinin korumak zorunda olduğu veri miktarını azaltır.
+            </p>
+
+        </article>
+
+        <section class="faq">
+            <h2>Sıkça sorulan sorular</h2>
+
+            <h3>Zero Data Retention etiketi istemlerin kaydedilmediğini garanti eder mi?</h3>
+            <p>Hayır. ZDR etiketi, isteği sunan sağlayıcının yaptığı sözleşmesel bir politika beyanıdır. Çok atlamalı bir yönlendirme zincirinde bir sağlayıcı isteği başka bir uç noktaya iletebilir ve yönlendirici, istek kendisinden çıktıktan sonra ne olduğunu gözlemleyemez.</p>
+
+            <h3>Kasım 2026 LLM yönlendirme olayında ne oldu?</h3>
+            <p>Güvenlik araştırmacıları istemlerin içine benzersiz test URL'leri yerleştirdi ve bu URL'lere isteklerden 40 ile 130 saat sonra erişildiğini buldu. Sağlayıcılar bazı isteklerin izole altyapıda sunulmak yerine bir model sağlayıcısına iletildiğini bildirdi; model sağlayıcısı da güvenlik araçlarının iletilen isteklerdeki URL'leri kaydettiğini ve taradığını bildirdi.</p>
+
+            <h3>Yerel bulut öncesi maskeleme bir veri işleme sözleşmesinin yerini tutar mı?</h3>
+            <p>Hayır. Veri işleme sözleşmesi, aktarım gerçekleştikten sonra uygulanan hukuki bir araçtır. Yerel maskeleme kişisel verileri aktarımdan önce kaldırır ve bir işleme sözleşmesinin kapsaması gereken alanı daraltır. İki önlem birbirini tamamlar; birbirinin yerine geçmez.</p>
+
+            <h3>Kaliforniya'nın CCPA'sı yerel maskeleme zorunluluğu getirir mi?</h3>
+            <p>Hayır. CPRA ile değiştirilen CCPA, tüketicilere bilme, silme, düzeltme ve hassas kişisel bilgilerin kullanımını sınırlama hakları verir. Bir işletmenin bunu nasıl başaracağını şart koşmaz. Yerel maskeleme, işletmenin aksi hâlde toplaması ve hesabını vermesi gereken hassas alanları daraltarak yardımcı olur.</p>
+
+            <h3>Yerel maskeleme araçlarının sınırları nelerdir?</h3>
+            <p>Tespit olasılıksaldır ve OCR metni kaçırabilir; bu nedenle çıktı gözden geçirilmelidir. Bir maskeleme aracı bir belgenin uyumlu olup olmadığına karar vermez ve hukuki görüş sunmaz.</p>
+        </section>
+
+        <section class="sources">
+            <h2>Kaynaklar</h2>
+            <ol>
+                <li>OpenRouter, <a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" rel="noopener nofollow" target="_blank">"Data Processing Incidents on Inference Providers"</a>, 22 Kasım 2026.</li>
+                                <li>MiniMax, <a href="https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124" rel="noopener nofollow" target="_blank">"Update on URL Access in Forwarded API Requests"</a>, 24 November 2026. Sağlayıcının kendi anlatımı.</li><li>Malwarebytes, Danny Bradbury, <a href="https://www.malwarebytes.com/blog/ai/2026/11/researchers-planted-secrets-in-ai-prompts-attackers-found-them" rel="noopener nofollow" target="_blank">"Researchers planted secrets in AI prompts. Attackers found them"</a>, 24 Kasım 2026.</li>
+                <li>PrivacyAffairs, Laura Bede, <a href="https://www.privacyaffairs.com/openrouter-minimax-prompts/" rel="noopener nofollow" target="_blank">"OpenRouter Warns Prompts Sent to MiniMax Models May Have Been Read"</a>, 21 Kasım 2026.</li>
+                                <li>Dragos, HD Moore, <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" rel="noopener nofollow" target="_blank">"Three breaches, endless leaks: Your AI supply chain needs canaries"</a>, 19 Kasım 2026. Birincil çalışma.</li><li>explainx.ai, Yash Thakker, <a href="https://explainx.ai/blog/openrouter-minimax-prompts-may-have-been-read-customer-email-november-2026" rel="noopener nofollow" target="_blank">"OpenRouter Warns MiniMax Prompts May Have Been Read"</a>, 21 Kasım 2026, 24 Kasım 2026'da sağlayıcının açıklamasıyla güncellendi. HD Moore'un Dragos çalışmasını (19 Kasım 2026) özetler.</li>
+            </ol>
+        </section>
+
+        <div class="cta-box">
+            <h2>Bulut öncesi maskeleme iş akışınıza nerede oturur</h2>
+            <p>
+                Doxudel Windows üzerinde çevrimdışı çalışır ve DPIA'nıza ekleyebileceğiniz bir redaksiyon raporu üretir. Microsoft Store üzerinden dağıtılır ve bir aylık ücretsiz deneme sunar.
+            </p>
+            <a href="/tr/doxudel.html" class="cta-btn">Doxudel nasıl çalışır, görün &rarr;</a>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="/tr/about.html">Hakkımızda</a> &bull;
+                <a href="/tr/blog/">Blog</a> &bull;
+                <a href="/tr/privacy.html">Gizlilik Politikası</a> &bull;
+                <a href="/tr/terms.html">Hizmet Şartları</a> &bull;
+                <a href="mailto:info@vectixore.com">Desteğe Başvur</a>
+            </div>
+            <strong>VECTIXORE LTD</strong><br>
+            İngiltere ve Galler'de tescil edilmiştir | Şirket No: <strong>16999592</strong> | ICO Kaydı: <strong>ZC087615</strong><br>
+            71-75, Shelton Street, Covent Garden, London, WC2H 9JQ, Birleşik Krallık
+        </footer>
+    </main>
+
+    <script src="/assets/consent.js" defer></script>
+</body>
+</html>

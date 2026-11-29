@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="canonical" href="https://vectixore.com/tr/blog/" />
+    <link rel="alternate" hreflang="en" href="https://vectixore.com/blog/" />
+    <link rel="alternate" hreflang="de" href="https://vectixore.com/de/blog/" />
+    <link rel="alternate" hreflang="fr" href="https://vectixore.com/fr/blog/" />
+    <link rel="alternate" hreflang="tr" href="https://vectixore.com/tr/blog/" />
+    <link rel="alternate" hreflang="es" href="https://vectixore.com/es/blog/" />
+    <link rel="alternate" hreflang="it" href="https://vectixore.com/it/blog/" />
+    <link rel="alternate" hreflang="pt" href="https://vectixore.com/pt/blog/" />
+    <link rel="alternate" hreflang="pl" href="https://vectixore.com/pl/blog/" />
+    <link rel="alternate" hreflang="x-default" href="https://vectixore.com/blog/" />
+
+    <!-- GTM: gated behind consent (activated by assets/consent.js after "Accept all") -->
+    <script type="text/plain" data-cookiecategory="analytics">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MXJQJRXG');</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog | Vectixore LTD</title>
+    <meta name="description" content="Vectixore LTD'den cihaz üzerinde yapay zekâ gizliliği, belge redaksiyonu, doğrulama sistemleri ve veri koruma mimarisi üzerine mühendislik notları.">
+    <meta name="author" content="Vectixore LTD">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Vectixore Blog",
+      "url": "https://vectixore.com/tr/blog/",
+      "description": "Vectixore LTD'den cihaz üzerinde yapay zekâ gizliliği, belge redaksiyonu ve veri koruma mimarisi üzerine mühendislik notları.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Vectixore LTD",
+        "url": "https://vectixore.com/",
+        "logo": { "@type": "ImageObject", "url": "https://vectixore.com/assets/og-image.png" }
+      },
+      "inLanguage": "tr"
+    }
+    </script>
+
+    <meta property="og:title" content="Blog | Vectixore LTD">
+    <meta property="og:description" content="Cihaz üzerinde yapay zekâ gizliliği ve veri koruma mimarisi üzerine mühendislik notları.">
+    <meta property="og:image" content="https://vectixore.com/assets/og-image.png?v=2">
+    <meta property="og:url" content="https://vectixore.com/tr/blog/">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="https://vectixore.com/assets/favicon.ico?v=2">
+    <link rel="icon" type="image/png" href="https://vectixore.com/assets/favicon.png?v=2">
+
+    <style>
+        :root {
+            --bg: #121212;
+            --card: #1a1a1a;
+            --card-subtle: #202020;
+            --text: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #0066FF;
+            --accent-hover: #3385ff;
+            --border: #2a2a2a;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .nav-bar { width: 100%; border-bottom: 1px solid var(--border); background: rgba(18, 18, 18, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; z-index: 100; }
+        .nav-content { max-width: 1100px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { font-weight: 800; color: #fff; font-size: 1.1rem; text-decoration: none; letter-spacing: 0.5px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; margin-left: 20px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #4d94ff; }
+        .lang-switch { position: relative; display: inline-block; margin-left: 20px; }
+        .lang-switch summary { list-style: none; cursor: pointer; color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+        .lang-switch summary::-webkit-details-marker { display: none; }
+        .lang-switch summary:hover { color: #4d94ff; }
+        .lang-switch img { width: 16px; height: 12px; display: block; border-radius: 2px; }
+        .lang-menu { position: absolute; right: 0; top: 150%; background: #1a1a1a; border: 1px solid var(--border); border-radius: 8px; padding: 6px 0; min-width: 175px; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+        .lang-menu a { display: flex; align-items: center; gap: 8px; padding: 8px 14px; color: var(--text-muted); font-size: 0.9rem; text-decoration: none; margin: 0; white-space: nowrap; }
+        .lang-menu a:hover { background: rgba(0,102,255,0.1); color: #4d94ff; }
+        .lang-menu a.active { color: #4d94ff; }
+
+        .container { max-width: 1000px; width: 100%; padding: 120px 20px 40px; margin: 0 auto; box-sizing: border-box; }
+
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h1 { font-size: 2.5rem; color: #fff; margin-bottom: 10px; font-weight: 800; letter-spacing: -1px; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; max-width: 750px; margin: 0 auto; line-height: 1.6; }
+
+        .post-list { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
+
+        .post { background: var(--card); border: 1px solid var(--border); padding: 30px; border-radius: 12px; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+        .post:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 24px rgba(0, 102, 255, 0.12); }
+        .post a { text-decoration: none; }
+        .post .meta { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; font-weight: 600; }
+        .post .meta span { color: var(--text-muted); }
+        .post h2 { color: #fff; margin: 0 0 12px 0; font-size: 1.35rem; line-height: 1.35; border-left: 3px solid var(--accent); padding-left: 15px; }
+        .post p { line-height: 1.6; font-size: 0.95rem; color: var(--text-muted); margin: 0; }
+        .post .read-more { display: inline-block; margin-top: 16px; color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+        .post .lang-note { display: inline-block; margin-top: 12px; font-size: 0.8rem; color: var(--text-muted); border: 1px dashed var(--border); border-radius: 6px; padding: 4px 10px; }
+
+        .footer { margin-top: 80px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 40px; padding-bottom: 40px; text-align: center; line-height: 1.8; }
+        .footer-links { margin-bottom: 20px; }
+        .footer a { color: var(--text-muted); text-decoration: none; margin: 0 10px; transition: color 0.2s; }
+        .footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .container { padding-top: 100px; }
+            .section-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="/tr/" class="nav-brand">VECTIXORE LTD</a>
+            <div class="nav-links">
+                <a href="/tr/" class="active">Kurumsal</a>
+                <a href="/tr/doxudel.html">Doxudel</a>
+                <a href="/tr/blog/">Blog</a>
+                <a href="/tr/about.html">Hakkımızda</a>
+                
+                <details class="lang-switch">
+                    <summary><img src="https://flagcdn.com/16x12/tr.png" alt="TR"> TR ▾</summary>
+                    <div class="lang-menu">
+                        <a href="/de/" hreflang="de"><img src="https://flagcdn.com/16x12/de.png" alt=""> Deutsch</a>
+                        <a href="/" hreflang="en"><img src="https://flagcdn.com/16x12/gb.png" alt=""> English</a>
+                        <a href="/es/" hreflang="es"><img src="https://flagcdn.com/16x12/es.png" alt=""> Español</a>
+                        <a href="/fr/" hreflang="fr"><img src="https://flagcdn.com/16x12/fr.png" alt=""> Français</a>
+                        <a href="/it/" hreflang="it"><img src="https://flagcdn.com/16x12/it.png" alt=""> Italiano</a>
+                        <a href="/pl/" hreflang="pl"><img src="https://flagcdn.com/16x12/pl.png" alt=""> Polski</a>
+                        <a href="/pt/" hreflang="pt"><img src="https://flagcdn.com/16x12/pt.png" alt=""> Português</a>
+                        <a href="/tr/" hreflang="tr" class="active"><img src="https://flagcdn.com/16x12/tr.png" alt=""> Türkçe</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="section-header">
+            <h1>Blog</h1>
+            <p>Cihaz üzerinde yapay zekâ gizliliği, belge redaksiyonu, doğrulama sistemleri ve bulut çıkarımı etiketlerinin göründüğünden daha az gizli olduğu durumlar üzerine mühendislik notları.</p>
+        </article>
+
+        <section class="post-list">
+            <article class="post">
+                <div class="meta">28 Kasım 2026 <span>&middot; ~11 dk okuma</span></div>
+                <a href="/tr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html">
+                    <h2>Cloud LLM API'lerinde "Zero Data Retention" neden tamamen güvenli değil</h2>
+                    <p>Yönlendirme olayı yapısal bir noktayı görünür kıldı: sıfır saklama etiketi ilk atlama için verilen sözleşmesel bir vaattir, arkasındaki her alt sağlayıcı için teknik bir garanti değildir.</p>
+                    <span class="read-more">Analizi oku &rarr;</span>
+                </a>
+            </article>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="/tr/about.html">Hakkımızda</a> &bull;
+                <a href="/tr/blog/">Blog</a> &bull;
+                <a href="/tr/privacy.html">Gizlilik Politikası</a> &bull;
+                <a href="/tr/terms.html">Hizmet Şartları</a> &bull;
+                <a href="mailto:info@vectixore.com">Desteğe Başvur</a>
+            </div>
+            <strong>VECTIXORE LTD</strong><br>
+            İngiltere ve Galler'de tescil edilmiştir | Şirket No: <strong>16999592</strong> | ICO Kaydı: <strong>ZC087615</strong><br>
+            71-75, Shelton Street, Covent Garden, London, WC2H 9JQ, Birleşik Krallık
+        </footer>
+    </main>
+
+    <script src="/assets/consent.js" defer></script>
+</body>
+</html>

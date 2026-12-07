@@ -22,7 +22,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Gizlilik araçları | Bulutsuz PII Redaksiyonu ve Veri Temizleme</title>
+    <title>Doxudel — 19 Ülkede Çevrimdışı Kişisel Veri Redaksiyonu</title>
     <meta name="description" content="Doxudel, PDF, tarama, Office ve CSV dosyalarındaki kişisel verileri Windows PC'nizde maskeler: 19 ülke formatı, checksum kuralları.">
     <meta name="keywords" content="Doxudel, yerel yapay zeka, PII redaksiyonu, yerel NER, bulutsuz anonimleştirme, KVKK uyumu, Vectixore">
     <meta name="author" content="Vectixore LTD">
@@ -154,6 +154,19 @@
         .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
         .cookie-btn { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
         .cookie-btn-secondary { background: transparent; color: var(--text); border: 1px solid #404040; }
+        /* 2026-12-07 media-free components */
+        .callout{background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:18px 22px;margin-bottom:60px}
+        .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:60px}
+        .ba-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px}
+        .ba-card .tag{font-size:.8rem;color:var(--text-muted);margin-bottom:8px}
+        .ba-card pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;color:var(--text)}
+        .limits{background:var(--card);border-left:4px solid var(--danger);border-radius:8px;padding:18px 22px;margin-bottom:60px}
+        details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0}
+        details summary{cursor:pointer;font-weight:600}
+        ul.plain{padding-left:1.2em;margin:0 0 60px}
+        ul.plain li{margin:8px 0;color:var(--text-muted)}
+        ul.plain li strong{color:var(--text)}
+        @media(max-width:820px){.ba-grid{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
@@ -189,10 +202,11 @@
 
     <header class="header-sec">
         <div class="page-sub">Windows için şimdi mevcut</div>
-        <h1 class="page-title">PII'yı çevrimdışı redakte edin — kanıtıyla.</h1>
+        <h1 class="page-title">Kişisel veriyi cihazınızdan çıkmadan maskeleyin.</h1>
         <p class="hero-desc">
-            Doxudel, PDF, taranmış görüntü, Office dosyaları (DOCX, XLSX), CSV/TXT ve HTML/XML/JSON içindeki kişisel verileri doğrudan Windows PC'nizde maskeler. Belge işleme cihazınızdan ayrılmaz. 19 ülke formatı, checksum ile doğrulanan kimlikler ve fail-closed maskeleme ile katı DPIA gereksinimlerini desteklemek üzere tasarlandı.
+            Doxudel, belgelerdeki kişisel ve hassas veriyi Windows PC'nizde bulur ve maskeler — tamamen çevrimdışı, buluta yükleme olmadan — dosyayı bir müvekkile, bir kuruma veya bir yapay zeka aracına göndermeden önce.
         </p>
+        <p class="hero-desc" style="font-weight:600;color:var(--text);">Tespit · İnceleme · Kanıt.</p>
         
         <div class="cta-group">
             <div class="cta-buttons">
@@ -216,112 +230,88 @@
 
     <main class="container">
         
-        <!-- Capability & Specs Overview -->
-        <div class="specs-grid">
-            <div class="spec-box">
-                <h4>Küresel Format Kapsamı</h4>
-                <p><span class="spec-highlight">19 ülke</span> için dahili deterministik kural paketleri: Birleşik Krallık, ABD, Avustralya, Avusturya, Belçika, Brezilya, Kanada, Fransa, Almanya, İrlanda, İtalya, Yeni Zelanda, Polonya, Portekiz, Singapur, Güney Afrika, İspanya, İsviçre, Türkiye (artı küresel regex yedeği).</p>
+        <h2 class="section-title">Sade dille</h2>
+        <div class="callout">
+            <p>Belgeniz bilgisayarınızda kalır. Doxudel ad, vergi numarası ve hesap numarası gibi tanımlayıcıları bulur ve dosyayı paylaşmadan önce karartır. Sonucu önce siz kontrol edersiniz.</p>
+        </div>
+
+        <h2 class="section-title">Önce / sonra</h2>
+        <div class="ba-grid">
+            <div class="ba-card">
+                <div class="tag">Önce</div>
+                <pre>Sayın Michael Huber ve Sayın Anna Weber, Sayın Huber'in dosyası ve Sayın Weber'in dosyası ekte.</pre>
             </div>
-            <div class="spec-box">
-                <h4>Doğrulanabilir Temizleme</h4>
-                <p>PDF'lerdeki hassas alanlar düzleştirilmiş raster görüntülere dönüştürülür. Metin akışları temizlenir ve gizli katmanlardan geri çıkarım engellenir. <span class="spec-highlight">Belge işleme çevrimdışı çalışır.</span></p>
+            <div class="ba-card">
+                <div class="tag">Sonra</div>
+                <pre>Sayın PSEUDO_A1B2C3D4E5F6 ve Sayın PSEUDO_9F8E7D6C5B4A, Sayın PSEUDO_A1B2C3D4E5F6'nın dosyası ve Sayın PSEUDO_9F8E7D6C5B4A'nın dosyası ekte.</pre>
             </div>
-            <div class="spec-box">
-                <h4>Sistem ve Erişilebilirlik</h4>
-                <p>Windows 10/11 (x64) ve WebView2 gerektirir. <span class="spec-highlight">8 arayüz dilinde</span> mevcut: İngilizce, Fransızca, Almanca, İtalyanca, Polonyaca, Portekizce, İspanyolca ve Türkçe.</p>
-            </div>
+        </div>
+        <p class="section-desc">Sentetik veriyle hazırlanmış örnektir; gerçek kişisel veri içermez. Aynı kişi aynı takma adı korur; iki farklı kişi iki farklı takma ad alır. PDF çıktısında maskelenen alanlar metin yerine sayfa görüntüsü olarak (karartılarak) yeniden kurulur.</p>
+
+        <h2 class="section-title">Bu ürün neden var</h2>
+        <div class="arg-grid">
+            <div class="arg-card"><p>Yapay zeka belge paylaşımını hızlandırdı — ve riskli hale getirdi. Ekipler artık sözleşmeleri sohbet botlarına yapıştırıyor, dava dosyalarını analiz araçlarına yüklüyor, belgeleri her gün iş ortaklarına ve kurumlara gönderiyor. Bu el değiştirmelerin her biri kişisel veri taşır; ve veriyi koruma yükümlülüğü, belgeyi elinde tutan kuruluşta kalır — kullandığı araçta değil.</p></div>
+            <div class="arg-card"><p>Mevcut seçeneklerin çoğu ya başkasının bulutuna güvenmenizi ister ya da başlamadan önce bir veri koruma incelemesi tamamlamanızı. Doxudel tam tersi durum için kuruldu: belge cihazdan hiç çıkmaz ve hiçbir yere yüklenmez, dolayısıyla belge işleme için değerlendirilecek bir aktarım ve güvenilecek bir üçüncü taraf yoktur.</p></div>
+            <div class="arg-card"><p>Redaksiyon, paylaşımı güvenli kılan adımdır. Tek başına tüm yükümlülük değildir — ama o olmadan geri kalanı kâğıt üstünde kalır.</p></div>
         </div>
         
+        <h2 class="section-title">Belgenin el değiştirdiği anlar</h2>
+        <p class="section-desc">Belgeler durduk yere dışarı çıkmaz. Her el değiştirmenin kendi alıcısı ve kendi kuralı vardır.</p>
+        <div class="specs-grid">
+            <div class="spec-box"><h4>Kurum içinde</h4><p>İşe alım yöneticisine CV, hukuka disiplin dosyası, finansa bordro.</p></div>
+            <div class="spec-box"><h4>Üçüncü tarafa</h4><p>Karşı avukata dosya, denetçiye kayıt, bordro bürosuna veri, sigortacıya belge.</p></div>
+            <div class="spec-box"><h4>Kamuya</h4><p>Mahkeme dosyası, yayın, kamu kaydı açıklaması.</p></div>
+            <div class="spec-box"><h4>Bir makineye</h4><p>Yapay zeka asistanına istem, bir modele verilen belge.</p></div>
+        </div>
+
+        <h2 class="section-title">Kimin ihtiyacı var</h2>
+        <ul class="plain">
+            <li><strong>Küçük hukuk büroları</strong> — karşı avukata, mahkemeye veya bir yapay zeka yazım aracına dosya gönderirken.</li>
+            <li><strong>İK ve bordro ekipleri</strong> — yöneticilere CV, hukuka disiplin dosyası, dış bordro bürosuna veri.</li>
+            <li><strong>Uyum görevlileri</strong> — ilgili kişi erişim (DSAR) yanıtları ve denetim paketleri.</li>
+            <li><strong>Kamu kurumları</strong> — üçüncü kişilerin kişisel verisinin saklanması gereken bilgi edinme (FOI) yanıtları.</li>
+            <li><strong>Yapay zeka kullanan her ekip</strong> — bir belge modele yapıştırılmadan veya yüklenmeden önce.</li>
+        </ul>
+
         <h2 class="section-title">Nasıl çalışır</h2>
         <div class="specs-grid">
-            <div class="spec-box">
-                <h4>1. Belge açın</h4>
-                <p>Bir PDF, taranmış belge veya Office dosyası bırakın. Her şey makinenizde işlenir — yükleme yok, API çağrısı yok.</p>
-            </div>
-            <div class="spec-box">
-                <h4>2. Redaksiyonları gözden geçirin</h4>
-                <p>Doxudel, deterministik kural paketleri ve yerel NER ile eşleşmeler önerir. Kalibrasyon görünümünde her öğeyi kabul edin, reddedin veya ayarlayın.</p>
-            </div>
-            <div class="spec-box">
-                <h4>3. Temizlenmiş çıktıyı dışa aktarın</h4>
-                <p>Geri çıkarılamayan bir metin katmanı içermeyen, düzleştirilmiş ve redakte edilmiş bir dosya ve DPIA'nıza ekleyebileceğiniz bir redaksiyon raporu elde edin.</p>
-            </div>
+            <div class="spec-box"><h4>1. Tespit</h4><p>19 ülke kural paketleri (biçim destekliyorsa checksum doğrulamalı) ve cihaz-içi isim tanıma aday tanımlayıcıları bulur.</p></div>
+            <div class="spec-box"><h4>2. İnceleme</h4><p>Her öneriyi kabul, ret veya düzeltirsiniz; hiçbir şey kaydedilmeden önce.</p></div>
+            <div class="spec-box"><h4>3. Maskeleme</h4><p>Karar verilemeyen öğeler maskelenir (fail-closed); PDF çıktısı sayfa görüntülerinden yeniden kurulur, maskelenen alanlarda geri çıkarılabilir metin bulunmaz.</p></div>
+            <div class="spec-box"><h4>4. Kanıt</h4><p>Her koşu neyin maskelendiğini ve neyin atlandığını gösteren bir JSON raporu yazar.</p></div>
         </div>
 
-        <h2 class="section-title">PII Redaksiyon Manzarası</h2>
-        <p class="section-desc">
-            Piyasa, gizlilik, maliyet ve bağlam doğruluğu arasında bir uzlaşma zorunlu kılar. Doxudel'in yerel NER mimarisi bu eşiği nasıl değiştiriyor.
-        </p>
+        <h2 class="section-title">Kanun ne bekliyor</h2>
+        <p class="section-desc">Doxudel bu yükümlülükleri karşılamaya yardımcı olmak için tasarlandı. Yerine geçmez ve hukuki görüş sağlamaz.</p>
 
-        <div class="table-wrapper">
-            <table class="compare-table">
-                <thead>
-                    <tr>
-                        <th>Ölçüt</th>
-                        <th>Basit Regex Araçları</th>
-                        <th>Bulut ve API LLM'leri</th>
-                        <th>Ağır Yerel LLM'ler (70B+)</th>
-                        <th class="doxudel-header">Doxudel (Yerel NER Mimarisi)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Bağlam ve Varlık Tespiti</strong></td>
-                        <td><span class="icon-fail">Başarısız</span> (yalnız katı desenler)</td>
-                        <td><span class="icon-pass">Yüksek</span></td>
-                        <td><span class="icon-warn">Yüksek</span> (halüsinasyon riski)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Yüksek</span> (hazır NER + deterministik kurallar)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Veri Gizliliği (KVKK-GDPR)</strong></td>
-                        <td><span class="icon-pass">Güvenli</span> (yerel işleme)</td>
-                        <td><span class="icon-fail">üçüncü taraf geçiş riski</span></td>
-                        <td><span class="icon-pass">Güvenli</span> (yerel işleme)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Güvenli</span> (veri cihazdan asla çıkmaz)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Delil Zinciri (Chain of Custody)</strong></td>
-                        <td>Korunur</td>
-                        <td><span class="icon-fail">Kopuk</span> (harici uç noktalar)</td>
-                        <td>Korunur</td>
-                        <td class="doxudel-col"><span class="icon-pass">Korunur</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Altyapı Maliyeti</strong></td>
-                        <td>Çok düşük</td>
-                        <td><span class="icon-warn">Yüksek</span> (API hacim ücretleri)</td>
-                        <td><span class="icon-fail">Muazzam</span> (kurumsal GPU gerekir)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Düşük</span> (standart donanım)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Kararlılık (Halüsinasyon)</strong></td>
-                        <td><span class="icon-pass">Sıfır</span></td>
-                        <td><span class="icon-fail">Yüksek</span> (üretken modeller kayar)</td>
-                        <td><span class="icon-fail">Yüksek</span> (üretken modeller kayar)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Üretken model yok</span> (deterministik çıkarım; yayımlanmış artık limitleriyle fail-closed maskeleme)</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <details><summary>Birleşik Krallık — UK GDPR ve DPA 2018</summary><p>md. 5(1)(c) veri minimizasyonu, 5(1)(e) saklama sınırı ve 5(1)(f) bütünlük ve gizlilik; md. 32 işleme güvenliği (pseudonymisation'ı teknik önlem olarak sayar).</p></details>
+        <details><summary>AB — GDPR</summary><p>Recital 26 (anonim bilgiye veri koruma uygulanmaz); md. 4(5) (pseudonymisation); md. 89(1) (araştırma ve istatistik amacı, mümkünse kimlik tespitine izin vermeyen yolla karşılanır).</p></details>
+        <details><summary>İlgili kişi erişimi — GDPR md. 15(4)</summary><p>Kopya hakkı, başkalarının hak ve özgürlüklerini olumsuz etkilememelidir.</p></details>
+        <details><summary>Bilgi edinme (BK) — FOIA 2000, md. 40</summary><p>Üçüncü kişilerin kişisel verisi muaftır.</p></details>
+        <details><summary>Türkiye — KVKK (6698) md. 7</summary><p>Kişisel veriler silinir, yok edilir veya anonim hâle getirilir.</p></details>
+        <details><summary>Brezilya — LGPD md. 12</summary><p>Makul yolla geri döndürülemiyorsa anonimleştirilmiş veri kişisel veri sayılmaz.</p></details>
+        <details><summary>İsviçre — FADP md. 6(4)</summary><p>Veri artık gerekli olmadığında yok edilir veya anonimleştirilir.</p></details>
+        <details><summary>Güney Afrika — POPIA md. 6</summary><p>Yeniden tanımlanamayan de-identified veri Kanun kapsamı dışındadır.</p></details>
+        <details><summary>ABD (Kaliforniya) — CCPA/CPRA §1798.140(m)</summary><p>Verinin de-identified sayılması için işletmenin sağlaması gereken koşullar.</p></details>
+        <details><summary>Yapay zeka bağlamı — EU AI Act ve ABA Formal Opinion 512</summary><p>Veriyi modele ulaşmadan önce koru.</p></details>
+        <p class="section-desc">Bu kanunların birçoğu silmeye alternatif olarak anonimleştirmeye izin verir. Doxudel kimliği belirlenebilirliği azaltır; kayıtları silmez ve çıkan belgenin anonim olup olmadığı belgenin bütününe bağlıdır. Hangi yükümlülüğün size uygulandığını kontrol edin.</p>
 
-        <h2 class="section-title">Mimari Neden Önemli</h2>
-        <div class="arg-grid">
-            <div class="arg-card">
-                <h3>Bulut Veri Geçişinin Zaafı</h3>
-                <p>Hassas dosyaları üçüncü taraf uç noktalara yüklemek uyum ve sorumluluk riski yaratır. Veri yerel makinenizden ayrıldığı anda delil zinciri kopar. Ayrıca kullandıkça öde bulut redaksiyonu, hacme bağlı olarak operasyonel maliyetleri şişirir.</p>
+        <h2 class="section-title">Ne yapmaz</h2>
+        <div class="limits"><p>Tespit olasılıksaldır ve OCR en iyi çabadır. Maskelenen alanlarda geri çıkarılabilir metin bulunmaz, ancak dosya adı gibi bağlam bir kişiyi yine de işaret edebilir. Doxudel bir belgenin yasal yükümlülüklerinizi karşılayıp karşılamadığına karar vermez ve hukuki görüş sağlamaz. DSAR platformu, eDiscovery aracı, toplu tablo kimliksizleştirme aracı veya bulut hizmeti değildir. Orijinali saklama politikanız altında tutun.</p></div>
+
+        <h2 class="section-title">SSS</h2>
+        <details><summary>Doxudel nedir?</summary><p>Belgelerdeki kişisel veriyi cihazda bulan ve maskeleyen bir Windows masaüstü uygulaması; hiçbir belge yüklenmez.</p></details>
+        <details><summary>Kaç ülke?</summary><p>19 ülke için kural paketi; biçim destekliyorsa checksum doğrulama. Kapsam, tanımlayıcı sınıfına göre değişir.</p></details>
+        <details><summary>Belgelerimi yükler mi?</summary><p>Hayır. Belge işleme yerelde çalışır; yalnız Microsoft Store lisanslaması ve isteğe bağlı güncelleme kontrolü ağ kullanır.</p></details>
+        <details><summary>Hangi diller?</summary><p>Arayüz İngilizce, Türkçe, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce ve Lehçe.</p></details>
+        <details><summary>Anonimleştirme aracı mı?</summary><p>Doxudel redakte eder ve takma adlandırabilir; belgenin bütününün anonim olduğunu garanti etmez. İnsan incelemesi gerekir.</p></details>
+        <details><summary>Ne kadar?</summary><p>Microsoft Store üzerinden yıllık 4.900,00 TRY veya aylık 950,00 TRY; bir ay ücretsiz deneme. Fiyat bölgeye göre değişir.</p></details>
+
+        <div class="cta-group" style="text-align:center; margin-bottom:60px;">
+            <div class="cta-buttons">
+                <a href="https://apps.microsoft.com/detail/9NJSG1PNMLLZ" target="_blank" rel="noopener noreferrer" class="fallback-btn">Doxudel'ı Microsoft Store'dan edinin</a>
             </div>
-            <div class="arg-card">
-                <h3>Yerel LLM'lerin Donanım Yükü</h3>
-                <p>Yerel 70B+ LLM'leri çalıştırmak gizlilik sorununu çözer ama pahalı kurumsal GPU donanımı gerektirir. Üretken modeller ayrıca anlamsal kayma yaşar ve uyum işlemleri için güvenilirliği öngörülemezdir.</p>
-            </div>
-            <div class="arg-card">
-                <h3>Doxudel Avantajı</h3>
-                <p>Doxudel, optimize edilmiş, hafif yerel NER (Adlandırılmış Varlık Tanıma) modellerini deterministik checksum doğrulamalarıyla birleştirir. Harici API çağrısı olmadan tamamen standart yerel donanımda çalışır ve öngörülebilir, kural tabanlı sonuçlar sunar.</p>
-            </div>
-            <div class="arg-card">
-                <h3>Kalıcı Raster Temizleme</h3>
-                <p>Belgelerdeki hassas alanlar temizlenmiş sayfa görüntülerine dönüştürülür. Maskelenen alanlarda geri çıkarılabilir metin bulunmaz; maskelenmemiş kelimeler için aranabilir metin katmanı varsayılan olarak açıktır. Belge işleme cihazınızda çalışır.</p>
-            </div>
+            <span class="price-trial">Ücretsiz indirme · 1 ay ücretsiz deneme</span>
         </div>
 
     </main>

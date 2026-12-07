@@ -154,6 +154,19 @@
         .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
         .cookie-btn { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
         .cookie-btn-secondary { background: transparent; color: var(--text); border: 1px solid #404040; }
+        /* 2026-12-07 media-free components */
+        .callout{background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:18px 22px;margin-bottom:60px}
+        .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:60px}
+        .ba-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px}
+        .ba-card .tag{font-size:.8rem;color:var(--text-muted);margin-bottom:8px}
+        .ba-card pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;color:var(--text)}
+        .limits{background:var(--card);border-left:4px solid var(--danger);border-radius:8px;padding:18px 22px;margin-bottom:60px}
+        details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0}
+        details summary{cursor:pointer;font-weight:600}
+        ul.plain{padding-left:1.2em;margin:0 0 60px}
+        ul.plain li{margin:8px 0;color:var(--text-muted)}
+        ul.plain li strong{color:var(--text)}
+        @media(max-width:820px){.ba-grid{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
@@ -189,10 +202,11 @@
 
     <header class="header-sec">
         <div class="page-sub">Teraz dostępny dla systemu Windows</div>
-        <h1 class="page-title">Lokalna redakcja danych osobowych — z możliwością weryfikacji.</h1>
+        <h1 class="page-title">Zamazuj dane osobowe, zanim opuszczą Twoje urządzenie.</h1>
         <p class="hero-desc">
-            Doxudel maskuje dane osobowe w plikach PDF, zeskanowanych obrazach, dokumentach biurowych (DOCX, XLSX), CSV/TXT oraz HTML/XML/JSON bezpośrednio na komputerze z systemem Windows. Przetwarzanie dokumentów nigdy nie opuszcza urządzenia. Obsługa formatów z 19 krajów, identyfikatory z walidacją sum kontrolnych i maskowanie typu zamkniętego awaryjnie — z myślą o spełnianiu rygorystycznych wymogów DPIA (oceny skutków dla ochrony danych).
+            Doxudel wykrywa dane osobowe i wrażliwe w dokumentach i zamazuje je na Twoim komputerze z Windows — w pełni offline, bez przesyłania do chmury — zanim wyślesz plik do klienta, urzędu lub narzędzia AI.
         </p>
+        <p class="hero-desc" style="font-weight:600;color:var(--text);">Wykryj · Sprawdź · Udowodnij.</p>
         
         <div class="cta-group">
             <div class="cta-buttons">
@@ -216,112 +230,88 @@
 
     <main class="container">
         
-        <!-- Capability & Specs Overview -->
-        <div class="specs-grid">
-            <div class="spec-box">
-                <h4>Globalna obsługa formatów</h4>
-                <p>Zintegrowane deterministyczne zestawy reguł dla <span class="spec-highlight">19 krajów</span>: Wielka Brytania, Stany Zjednoczone, Australia, Austria, Belgia, Brazylia, Kanada, Francja, Niemcy, Irlandia, Włochy, Nowa Zelandia, Polska, Portugalia, Singapur, RPA, Hiszpania, Szwajcaria, Turcja (plus globalny mechanizm zapasowy oparty na wyrażeniach regularnych).</p>
+        <h2 class="section-title">Mówiąc prosto</h2>
+        <div class="callout">
+            <p>Twój dokument pozostaje na Twoim komputerze. Doxudel odnajduje identyfikatory, takie jak nazwiska, numery podatkowe i numery kont, i zamazuje je, zanim udostępnisz plik. Najpierw sprawdzasz wynik.</p>
+        </div>
+
+        <h2 class="section-title">Przed / po</h2>
+        <div class="ba-grid">
+            <div class="ba-card">
+                <div class="tag">Przed</div>
+                <pre>Szanowny Panie Michael Huber i Szanowna Pani Anna Weber, w załączeniu akta Pana Hubera i akta Pani Weber.</pre>
             </div>
-            <div class="spec-box">
-                <h4>Możliwość udowodnienia oczyszczenia</h4>
-                <p>Wrażliwe obszary w plikach PDF są przekształcane w spłaszczone obrazy rastrowe. Strumienie tekstu są oczyszczane, co uniemożliwia odzyskanie ukrytych warstw. <span class="spec-highlight">100% lokalnie.</span></p>
+            <div class="ba-card">
+                <div class="tag">Po</div>
+                <pre>Szanowny Panie PSEUDO_A1B2C3D4E5F6 i Szanowna Pani PSEUDO_9F8E7D6C5B4A, w załączeniu akta Pana PSEUDO_A1B2C3D4E5F6 i akta Pani PSEUDO_9F8E7D6C5B4A.</pre>
             </div>
-            <div class="spec-box">
-                <h4>System i dostępność</h4>
-                <p>Wymaga systemu Windows 10/11 (x64) i WebView2. Dostępny w <span class="spec-highlight">8 językach interfejsu</span>: angielski, francuski, niemiecki, włoski, polski, portugalski, hiszpański i turecki.</p>
-            </div>
+        </div>
+        <p class="section-desc">Przykład ilustracyjny z danymi syntetycznymi, bez rzeczywistych danych osobowych. Ta sama osoba zachowuje ten sam pseudonim; dwie różne osoby otrzymują dwa różne pseudonimy. W wynikach PDF zamaskowane obszary są odtwarzane jako obrazy stron (zaczerenione) zamiast zastępowane tekstem.</p>
+
+        <h2 class="section-title">Dlaczego istnieje</h2>
+        <div class="arg-grid">
+            <div class="arg-card"><p>SI sprawiła, że udostępnianie dokumentów stało się szybsze — i bardziej ryzykowne. Zespoły wklejają umowy do chatbotów, przesyłają akta do narzędzi analitycznych i codziennie wysyłają dokumenty do partnerów i urzędów. Każde takie przekazanie zawiera dane osobowe, a obowiązek ich ochrony pozostaje po stronie organizacji, która posiada dokument — nie narzędzia, którego używa.</p></div>
+            <div class="arg-card"><p>Większość istniejących opcji wymaga zaufania do cudzej chmury lub przeprowadzenia oceny ochrony danych przed rozpoczęciem. Doxudel powstał dla odwrotnego przypadku: dokument nigdy nie opuszcza komputera i nigdy nie jest przesyłany, więc nie ma transferu do oceny ani strony trzeciej, której trzeba zaufać.</p></div>
+            <div class="arg-card"><p>Redakcja to krok, który czyni udostępnianie bezpiecznym. To nie cały obowiązek — ale bez niej reszta to papierologia.</p></div>
         </div>
         
+        <h2 class="section-title">Gdy dokument zmienia właściciela</h2>
+        <p class="section-desc">Dokumenty rzadko wychodzą bez powodu. Każde przekazanie ma swojego odbiorcę i własne zasady.</p>
+        <div class="specs-grid">
+            <div class="spec-box"><h4>Wewnątrz organizacji</h4><p>CV do osoby rekrutującej, akta dyscyplinarne do działu prawnego, lista płac do finansów.</p></div>
+            <div class="spec-box"><h4>Do strony trzeciej</h4><p>Akta do pełnomocnika strony przeciwnej, audytora, biura rachunkowego lub ubezpieczyciela.</p></div>
+            <div class="spec-box"><h4>Do publicznej wiadomości</h4><p>Pismo sądowe, publikacja, ujawnienie rejestru publicznego.</p></div>
+            <div class="spec-box"><h4>Do maszyny</h4><p>Polecenie do asystenta AI, dokument przekazany modelowi.</p></div>
+        </div>
+
+        <h2 class="section-title">Kto tego potrzebuje</h2>
+        <ul class="plain">
+            <li><strong>Małe kancelarie prawne</strong> — wysyłanie akt do strony przeciwnej, sądów lub narzędzia do pisania z AI.</li>
+            <li><strong>Zespoły HR i płacowe</strong> — CV do menedżerów, akta dyscyplinarne do działu prawnego, płace do zewnętrznego biura.</li>
+            <li><strong>Osoby odpowiedzialne za zgodność</strong> — odpowiedzi na wnioski o dostęp i pakiety audytowe.</li>
+            <li><strong>Jednostki publiczne</strong> — odpowiedzi na wnioski o informacje (FOI), w których należy wstrzymać dane osobowe osób trzecich.</li>
+            <li><strong>Każdy zespół korzystający z AI</strong> — zanim dokument zostanie wklejony lub przesłany do modelu.</li>
+        </ul>
+
         <h2 class="section-title">Jak to działa</h2>
         <div class="specs-grid">
-            <div class="spec-box">
-                <h4>1. Otwórz dokument</h4>
-                <p>Przeciągnij plik PDF, skan lub dokument biurowy. Wszystko jest przetwarzane na Twoim komputerze — bez przesyłania i bez wywołań API.</p>
-            </div>
-            <div class="spec-box">
-                <h4>2. Sprawdź redakcje</h4>
-                <p>Doxudel proponuje trafienia na podstawie deterministycznych zestawów reguł i lokalnego NER. Zaakceptuj, odrzuć lub dostosuj każdy wpis w widoku kalibracji.</p>
-            </div>
-            <div class="spec-box">
-                <h4>3. Eksportuj oczyszczony wynik</h4>
-                <p>Otrzymujesz spłaszczony, zredagowany plik bez możliwej do odzyskania warstwy tekstu oraz raport z redakcji na potrzeby DPIA.</p>
-            </div>
+            <div class="spec-box"><h4>1. Wykryj</h4><p>Zestawy reguł dla 19 krajów (z walidacją sumy kontrolnej, gdy format identyfikatora na to pozwala) i lokalne rozpoznawanie nazw znajdują kandydatów.</p></div>
+            <div class="spec-box"><h4>2. Sprawdź</h4><p>Akceptujesz, odrzucasz lub dostosowujesz każdą sugestię, zanim cokolwiek zostanie zapisane.</p></div>
+            <div class="spec-box"><h4>3. Zamazuj</h4><p>Nierozstrzygnięte elementy są zamazywane (fail-closed); wynik PDF jest odtwarzany z obrazów stron, więc zamaskowane obszary nie zawierają tekstu możliwego do odzyskania.</p></div>
+            <div class="spec-box"><h4>4. Udowodnij</h4><p>Każde uruchomienie zapisuje raport JSON tego, co zamaskowano, a co pominięto.</p></div>
         </div>
 
-        <h2 class="section-title">Krajobraz narzędzi do redakcji danych osobowych</h2>
-        <p class="section-desc">
-            Rynek zmusza do wyboru między ochroną prywatności, kosztami a precyzją kontekstu. Lokalna architektura NER w Doxudel wyznacza nowy standard.
-        </p>
+        <h2 class="section-title">Czego wymaga prawo</h2>
+        <p class="section-desc">Doxudel ma pomagać w wypełnianiu tych obowiązków. Nie zastępuje ich i nie udziela porad prawnych.</p>
 
-        <div class="table-wrapper">
-            <table class="compare-table">
-                <thead>
-                    <tr>
-                        <th>Kryterium</th>
-                        <th>Proste narzędzia oparte na wyrażeniach regularnych</th>
-                        <th>Modele LLM w chmurze i przez API</th>
-                        <th>Duże lokalne modele LLM (70B+)</th>
-                        <th class="doxudel-header">Doxudel (lokalna architektura NER)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Rozpoznawanie kontekstu i jednostek</strong></td>
-                        <td><span class="icon-fail">Nie powiodzie się</span> (tylko sztywne wzorce)</td>
-                        <td><span class="icon-pass">Wysoka</span></td>
-                        <td><span class="icon-warn">Wysoka</span> (ryzyko halucynacji)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Wysoka</span> (standardowy NER + deterministyczne reguły)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Ochrona prywatności (RODO / prawo o ochronie danych)</strong></td>
-                        <td><span class="icon-pass">Bezpieczna</span> (przetwarzanie lokalne)</td>
-                        <td><span class="icon-fail">Ryzyko przekazania podmiotom trzecim</span></td>
-                        <td><span class="icon-pass">Bezpieczna</span> (przetwarzanie lokalne)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Bezpieczna</span> (dane nigdy nie opuszczają urządzenia)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Możliwość śledzenia (łańcuch dowodowy)</strong></td>
-                        <td>Zachowana</td>
-                        <td><span class="icon-fail">Przerwana</span> (zewnętrzne punkty końcowe)</td>
-                        <td>Zachowana</td>
-                        <td class="doxudel-col"><span class="icon-pass">Zachowana</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Koszty infrastruktury</strong></td>
-                        <td>Bardzo niskie</td>
-                        <td><span class="icon-warn">Wysokie</span> (opłaty za wolumen API)</td>
-                        <td><span class="icon-fail">Ogromne</span> (wymagane akceleratory GPU dla firm)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Niskie</span> (standardowy sprzęt)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Stabilność (halucynacje)</strong></td>
-                        <td><span class="icon-pass">Brak</span></td>
-                        <td><span class="icon-fail">Wysoka</span> (modele generatywne ulegają dryfowi)</td>
-                        <td><span class="icon-fail">Wysoka</span> (modele generatywne ulegają dryfowi)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Brak modeli generatywnych</span> (deterministyczna ekstrakcja; maskowanie zamknięte awaryjnie z opublikowanymi granicami pozostałymi)</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <details><summary>Wielka Brytania — UK GDPR i DPA 2018</summary><p>Art. 5(1)(c) minimalizacja danych, 5(1)(e) ograniczenie przechowywania i 5(1)(f) integralność i poufność; art. 32 bezpieczeństwo przetwarzania, który wymienia pseudonimizację jako środek techniczny.</p></details>
+        <details><summary>UE — RODO</summary><p>Motyw 26 (ochrona danych nie dotyczy informacji anonimowych); art. 4(5) (pseudonimizacja); art. 89(1) (cele badawcze i statystyczne należy realizować bez identyfikacji, gdy to możliwe).</p></details>
+        <details><summary>Dostęp osoby, której dane dotyczą — RODO art. 15(4)</summary><p>Prawo do uzyskania kopii nie może naruszać praw i wolności innych osób.</p></details>
+        <details><summary>Wolność informacji (UK) — FOIA 2000, sekcja 40</summary><p>Dane osobowe osób trzecich są wyłączone.</p></details>
+        <details><summary>Turcja — KVKK (6698) art. 7</summary><p>Dane osobowe są usuwane, niszczone lub anonimizowane.</p></details>
+        <details><summary>Brazylia — LGPD art. 12</summary><p>Dane zanonimizowane nie są danymi osobowymi, gdy nie można ich racjonalnie odwrócić.</p></details>
+        <details><summary>Szwajcaria — FADP art. 6(4)</summary><p>Dane są niszczone lub anonimizowane, gdy nie są już potrzebne.</p></details>
+        <details><summary>RPA — POPIA sekcja 6</summary><p>Dane zdeidentyfikowane, których nie można ponownie zidentyfikować, są poza zakresem ustawy.</p></details>
+        <details><summary>USA (Kalifornia) — CCPA/CPRA §1798.140(m)</summary><p>Warunki, które firma musi spełnić, aby dane uznano za zdeidentyfikowane.</p></details>
+        <details><summary>Kontekst AI — EU AI Act i ABA Formal Opinion 512</summary><p>Chroń dane, zanim dotrą do modelu.</p></details>
+        <p class="section-desc">Wiele z tych przepisów pozwala na anonimizację jako alternatywę dla usunięcia. Doxudel zmniejsza możliwość identyfikacji; nie usuwa rekordów, a to, czy wynikowy dokument jest anonimowy, zależy od całego dokumentu. Sprawdź, który obowiązek Cię dotyczy.</p>
 
-        <h2 class="section-title">Dlaczego architektura ma znaczenie</h2>
-        <div class="arg-grid">
-            <div class="arg-card">
-                <h3>Słabość transmisji danych przez chmurę</h3>
-                <p>Przesyłanie wrażliwych plików do zewnętrznych punktów końcowych tworzy ryzyko naruszenia zgodności i odpowiedzialności. Gdy dane opuszczają komputer, możliwość śledzenia zostaje przerwana. Ponadto chmurowa redakcja oparta na zużyciu generuje koszty operacyjne rosnące wraz z wolumenem danych.</p>
+        <h2 class="section-title">Czego nie robi</h2>
+        <div class="limits"><p>Wykrywanie jest probabilistyczne, a OCR działa najlepiej jak potrafi. Zamaskowane obszary nie zawierają tekstu możliwego do odzyskania, ale kontekst, taki jak nazwa pliku, nadal może wskazywać osobę. Doxudel nie rozstrzyga, czy dokument spełnia Twoje obowiązki prawne, i nie udziela porad prawnych. Nie jest platformą DSAR, narzędziem eDiscovery, narzędziem masowej deidentyfikacji tabel ani usługą chmurową. Przechowuj oryginał zgodnie z polityką retencji.</p></div>
+
+        <h2 class="section-title">FAQ</h2>
+        <details><summary>Czym jest Doxudel?</summary><p>Aplikacja desktopowa dla Windows, która odnajduje i zamazuje dane osobowe w dokumentach na urządzeniu, bez ich przesyłania.</p></details>
+        <details><summary>Ile krajów?</summary><p>Zestawy reguł dla 19 krajów, z walidacją sumy kontrolnej, gdy format identyfikatora na to pozwala. Zakres zależy od klasy identyfikatora.</p></details>
+        <details><summary>Czy przesyła moje dokumenty?</summary><p>Nie. Przetwarzanie dokumentów odbywa się lokalnie; jedynie licencja Microsoft Store i opcjonalne sprawdzanie aktualizacji korzystają z sieci.</p></details>
+        <details><summary>Jakie języki?</summary><p>Interfejs jest dostępny w językach: angielskim, tureckim, niemieckim, francuskim, hiszpańskim, włoskim, polskim i portugalskim.</p></details>
+        <details><summary>Czy to narzędzie do anonimizacji?</summary><p>Doxudel redaguje i może pseudonimizować; nie gwarantuje, że cały dokument jest anonimowy. Wymagana jest weryfikacja przez człowieka.</p></details>
+        <details><summary>Ile to kosztuje?</summary><p>149,99 EUR rocznie lub 19,99 EUR miesięcznie przez Microsoft Store, z miesięcznym bezpłatnym okresem próbnym. Cena zależy od regionu.</p></details>
+
+        <div class="cta-group" style="text-align:center; margin-bottom:60px;">
+            <div class="cta-buttons">
+                <a href="https://apps.microsoft.com/detail/9NJSG1PNMLLZ" target="_blank" rel="noopener noreferrer" class="fallback-btn">Doxudel w Microsoft Store</a>
             </div>
-            <div class="arg-card">
-                <h3>Obciążenie sprzętowe przez lokalne modele LLM</h3>
-                <p>Lokalne modele LLM o wielkości 70B+ rozwiązują problem ochrony prywatności, ale wymagają kosztownego sprzętu GPU dla firm. Modele generatywne są ponadto narażone na dryf semantyczny, dlatego są mało wiarygodne w operacjach związanych ze zgodnością.</p>
-            </div>
-            <div class="arg-card">
-                <h3>Przewaga Doxudel</h3>
-                <p>Doxudel łączy zoptymalizowane, lekkie lokalne modele NER (rozpoznawanie nazw własnych) z deterministyczną walidacją sum kontrolnych. Działa w całości na standardowym sprzęcie, bez zewnętrznych wywołań API, i zapewnia przewidywalne wyniki oparte na regułach.</p>
-            </div>
-            <div class="arg-card">
-                <h3>Trwałe oczyszczanie rastrowe</h3>
-                <p>Wrażliwe obszary dokumentów są przekształcane w oczyszczone obrazy stron. Zamaskowane obszary nie zawierają tekstu możliwego do odzyskania; warstwa tekstowa z wyszukiwaniem nie zamaskowanych słów jest domyślnie włączona. Przetwarzanie dokumentów odbywa się na Twoim urządzeniu.</p>
-            </div>
+            <span class="price-trial">Bezpłatne pobranie · 1 miesiąc bezpłatnie</span>
         </div>
 
     </main>

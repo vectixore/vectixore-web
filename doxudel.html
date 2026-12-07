@@ -154,6 +154,19 @@
         .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
         .cookie-btn { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
         .cookie-btn-secondary { background: transparent; color: var(--text); border: 1px solid #404040; }
+        /* 2026-12-07 media-free components */
+        .callout{background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:18px 22px;margin-bottom:60px}
+        .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:60px}
+        .ba-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px}
+        .ba-card .tag{font-size:.8rem;color:var(--text-muted);margin-bottom:8px}
+        .ba-card pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;color:var(--text)}
+        .limits{background:var(--card);border-left:4px solid var(--danger);border-radius:8px;padding:18px 22px;margin-bottom:60px}
+        details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0}
+        details summary{cursor:pointer;font-weight:600}
+        ul.plain{padding-left:1.2em;margin:0 0 60px}
+        ul.plain li{margin:8px 0;color:var(--text-muted)}
+        ul.plain li strong{color:var(--text)}
+        @media(max-width:820px){.ba-grid{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
@@ -189,10 +202,11 @@
 
     <header class="header-sec">
         <div class="page-sub">Available Now for Windows</div>
-        <h1 class="page-title">Redact PII offline — with proof.</h1>
+        <h1 class="page-title">Redact PII before it leaves your machine.</h1>
         <p class="hero-desc">
-            Doxudel masks personal data in PDFs, scanned images, Office files (DOCX, XLSX), CSV/TXT and HTML/XML/JSON on your Windows PC. Document processing stays on your device. Featuring 19 country formats, checksum-validated IDs, and fail-closed masking designed to support strict DPIA requirements.
+            Doxudel finds personal and sensitive data in documents and masks it on your Windows PC — fully offline, with no cloud upload — before you send the file to a client, an authority, or an AI tool.
         </p>
+        <p class="hero-desc" style="font-weight:600;color:var(--text);">Detect · Review · Prove.</p>
         
         <div class="cta-group">
             <div class="cta-buttons">
@@ -216,112 +230,88 @@
 
     <main class="container">
         
-        <!-- Capability & Specs Overview -->
-        <div class="specs-grid">
-            <div class="spec-box">
-                <h4>Global Format Coverage</h4>
-                <p>Built-in deterministic rule packs for <span class="spec-highlight">19 Countries</span>: United Kingdom, United States, Australia, Austria, Belgium, Brazil, Canada, France, Germany, Ireland, Italy, New Zealand, Poland, Portugal, Singapore, South Africa, Spain, Switzerland, Turkey (plus Global regex fallback).</p>
+        <h2 class="section-title">In plain words</h2>
+        <div class="callout">
+            <p>Your document stays on your computer. Doxudel finds identifiers such as names, tax numbers and account numbers, and blacks them out before you share the file. You check the result first.</p>
+        </div>
+
+        <h2 class="section-title">Before / after</h2>
+        <div class="ba-grid">
+            <div class="ba-card">
+                <div class="tag">Before</div>
+                <pre>Dear Mr Michael Huber and Ms Anna Weber, Mr Huber's file and Ms Weber's file are attached.</pre>
             </div>
-            <div class="spec-box">
-                <h4>Verifiable Sanitization</h4>
-                <p>Sensitive areas in PDFs are converted into flattened raster images. Text streams are sanitized, preventing reverse extraction from hidden layers. <span class="spec-highlight">Document processing runs offline.</span></p>
+            <div class="ba-card">
+                <div class="tag">After</div>
+                <pre>Dear Mr PSEUDO_A1B2C3D4E5F6 and Ms PSEUDO_9F8E7D6C5B4A, Mr PSEUDO_A1B2C3D4E5F6's file and Ms PSEUDO_9F8E7D6C5B4A's file are attached.</pre>
             </div>
-            <div class="spec-box">
-                <h4>System & Accessibility</h4>
-                <p>Requires Windows 10/11 (x64) and WebView2. Available in <span class="spec-highlight">8 UI Languages</span>: English, French, German, Italian, Polish, Portuguese, Spanish, and Turkish.</p>
-            </div>
+        </div>
+        <p class="section-desc">Illustrative example using synthetic data, not real personal information. The same person keeps the same pseudonym; two different people get two different pseudonyms. In PDF output, masked areas are rebuilt as page images (blacked out) instead of replaced with text.</p>
+
+        <h2 class="section-title">Why this exists</h2>
+        <div class="arg-grid">
+            <div class="arg-card"><p>AI made document sharing faster — and riskier. Teams now paste contracts into chatbots, upload case files to analytics tools, and send documents to partners and authorities every day. Every one of those hand-offs carries personal data, and the duty to protect it stays with the organisation that holds the document — not with the tool it uses.</p></div>
+            <div class="arg-card"><p>Most existing options ask you to trust someone else's cloud, or to complete a data-protection review before you can start. Doxudel was built for the opposite case: the document never leaves the machine and is never uploaded, so there is no document transfer to assess and no third party to trust for document processing.</p></div>
+            <div class="arg-card"><p>Redaction is the step that makes sharing safe. It is not the whole duty — but without it, the rest is paperwork.</p></div>
         </div>
         
+        <h2 class="section-title">The moments a document changes hands</h2>
+        <p class="section-desc">Documents rarely leave for no reason. Each hand-off has its own recipient and its own rules.</p>
+        <div class="specs-grid">
+            <div class="spec-box"><h4>Inside the organisation</h4><p>A CV to a hiring manager, a disciplinary file to legal, payroll to finance.</p></div>
+            <div class="spec-box"><h4>To a third party</h4><p>A file to opposing counsel, an auditor, a payroll bureau or an insurer.</p></div>
+            <div class="spec-box"><h4>To the public</h4><p>A court filing, a publication, a public-record release.</p></div>
+            <div class="spec-box"><h4>To a machine</h4><p>A prompt to an AI assistant, a document fed to a model.</p></div>
+        </div>
+
+        <h2 class="section-title">Who needs it</h2>
+        <ul class="plain">
+            <li><strong>Small law firms</strong> — case files to opposing counsel, courts, or an AI drafting tool.</li>
+            <li><strong>HR and payroll teams</strong> — CVs to managers, disciplinary files to legal, payroll to an outsourced bureau.</li>
+            <li><strong>Compliance officers</strong> — subject-access responses and audit packs.</li>
+            <li><strong>Public bodies</strong> — information-request (FOI) responses where third-party personal data must be withheld.</li>
+            <li><strong>Any team that uses AI</strong> — before a document is pasted or uploaded into a model.</li>
+        </ul>
+
         <h2 class="section-title">How it works</h2>
         <div class="specs-grid">
-            <div class="spec-box">
-                <h4>1. Open a document</h4>
-                <p>Drop in a PDF, scan or Office file. Everything is processed on your machine — no upload, no API calls.</p>
-            </div>
-            <div class="spec-box">
-                <h4>2. Review the redactions</h4>
-                <p>Doxudel proposes matches using deterministic rule packs plus on-device NER. Accept, reject or adjust each item in the calibration view.</p>
-            </div>
-            <div class="spec-box">
-                <h4>3. Export sanitized output</h4>
-                <p>Get a flattened, redacted file where masked areas carry no recoverable text, plus a redaction report you can attach to your DPIA.</p>
-            </div>
+            <div class="spec-box"><h4>1. Detect</h4><p>Rule packs for 19 countries (with checksum validation where the identifier format supports it) and on-device name recognition find candidate identifiers.</p></div>
+            <div class="spec-box"><h4>2. Review</h4><p>You accept, reject or adjust each suggestion before anything is saved.</p></div>
+            <div class="spec-box"><h4>3. Mask</h4><p>Undecided items are masked (fail-closed); PDF output is rebuilt from page images, so masked areas carry no recoverable text.</p></div>
+            <div class="spec-box"><h4>4. Prove</h4><p>Every run writes a JSON report of what was masked and what was skipped.</p></div>
         </div>
 
-        <h2 class="section-title">The PII Redaction Landscape</h2>
-        <p class="section-desc">
-            The market forces a compromise between privacy, cost, and context accuracy. Here is how Doxudel's local NER architecture changes the baseline.
-        </p>
+        <h2 class="section-title">What the law expects</h2>
+        <p class="section-desc">Doxudel is designed to help meet these duties. It does not replace them, and it does not provide legal advice.</p>
 
-        <div class="table-wrapper">
-            <table class="compare-table">
-                <thead>
-                    <tr>
-                        <th>Metric</th>
-                        <th>Basic Regex Tools</th>
-                        <th>Cloud & API LLMs</th>
-                        <th>Heavy Local LLMs (70B+)</th>
-                        <th class="doxudel-header">Doxudel (Local NER Architecture)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Context & Entity Detection</strong></td>
-                        <td><span class="icon-fail">Fails</span> (Rigid patterns only)</td>
-                        <td><span class="icon-pass">High</span></td>
-                        <td><span class="icon-warn">High</span> (Hallucination risk)</td>
-                        <td class="doxudel-col"><span class="icon-pass">High</span> (Off-the-shelf NER + Deterministic Rules)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Data Privacy (GDPR/DPA)</strong></td>
-                        <td><span class="icon-pass">Secured</span> (Local processing)</td>
-                        <td><span class="icon-fail">3rd-Party Transit Risk</span></td>
-                        <td><span class="icon-pass">Secured</span> (Local processing)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Secured</span> (Data never leaves device)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Chain-of-Custody</strong></td>
-                        <td>Maintained</td>
-                        <td><span class="icon-fail">Broken</span> (External endpoints)</td>
-                        <td>Maintained</td>
-                        <td class="doxudel-col"><span class="icon-pass">Maintained</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Infrastructure Cost</strong></td>
-                        <td>Very Low</td>
-                        <td><span class="icon-warn">High</span> (API volume fees)</td>
-                        <td><span class="icon-fail">Massive</span> (Enterprise GPUs required)</td>
-                        <td class="doxudel-col"><span class="icon-pass">Low</span> (Standard local hardware)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Stability (Hallucination)</strong></td>
-                        <td><span class="icon-pass">Zero</span></td>
-                        <td><span class="icon-fail">High</span> (Generative models drift)</td>
-                        <td><span class="icon-fail">High</span> (Generative models drift)</td>
-                        <td class="doxudel-col"><span class="icon-pass">No generative model</span> (Deterministic extraction; fail-closed masking with published residual limits)</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <details><summary>United Kingdom — UK GDPR and DPA 2018</summary><p>Article 5(1)(c) data minimisation, 5(1)(e) storage limitation and 5(1)(f) integrity and confidentiality; Article 32 security of processing, which lists pseudonymisation as a technical measure.</p></details>
+        <details><summary>EU — GDPR</summary><p>Recital 26 (data protection does not apply to anonymous information); Article 4(5) (pseudonymisation); Article 89(1) (research and statistical purposes must be met without identification where possible).</p></details>
+        <details><summary>Subject access — GDPR Article 15(4)</summary><p>The right to a copy must not adversely affect the rights and freedoms of others.</p></details>
+        <details><summary>Freedom of information (UK) — FOIA 2000, section 40</summary><p>Third-party personal data is exempt.</p></details>
+        <details><summary>Türkiye — KVKK (6698) Article 7</summary><p>Personal data is erased, destroyed or made anonymous.</p></details>
+        <details><summary>Brazil — LGPD Article 12</summary><p>Anonymised data is not personal data where it cannot reasonably be reversed.</p></details>
+        <details><summary>Switzerland — FADP Article 6(4)</summary><p>Data is destroyed or anonymised once no longer required.</p></details>
+        <details><summary>South Africa — POPIA section 6</summary><p>De-identified data that cannot be re-identified is outside the Act.</p></details>
+        <details><summary>United States (California) — CCPA/CPRA §1798.140(m)</summary><p>The conditions a business must meet for data to count as de-identified.</p></details>
+        <details><summary>AI context — EU AI Act and ABA Formal Opinion 512</summary><p>Protect the data before it reaches a model.</p></details>
+        <p class="section-desc">Several of these laws allow anonymisation as an alternative to erasure. Doxudel reduces identifiability; it does not erase records, and whether a resulting document is anonymous depends on the document as a whole. Check which duty applies to you.</p>
 
-        <h2 class="section-title">Why Architecture Matters</h2>
-        <div class="arg-grid">
-            <div class="arg-card">
-                <h3>The Flaw of Cloud Data Transit</h3>
-                <p>Uploading sensitive files to third-party endpoints creates compliance and liability risks. Once data leaves your local machine, the chain-of-custody is broken. Furthermore, pay-as-you-go cloud redaction inflates operational costs based on volume.</p>
+        <h2 class="section-title">What it does not do</h2>
+        <div class="limits"><p>Detection is probabilistic and OCR is best-effort. Masked areas carry no recoverable text, but context such as the file name may still identify a person. Doxudel does not decide whether a document meets your legal duties and does not provide legal advice. It is not a DSAR platform, an eDiscovery tool, a bulk table de-identification tool, or a cloud service. Keep the original under your retention policy.</p></div>
+
+        <h2 class="section-title">FAQ</h2>
+        <details><summary>What is Doxudel?</summary><p>A Windows desktop app that finds and masks personal data in documents on the device, without uploading them.</p></details>
+        <details><summary>How many countries?</summary><p>Rule packs for 19 countries, with checksum validation where the identifier format supports it. Coverage varies by identifier class.</p></details>
+        <details><summary>Does it upload my documents?</summary><p>No. Document processing runs locally; only Microsoft Store licensing and an optional update check use the network.</p></details>
+        <details><summary>What languages?</summary><p>The interface is available in English, Turkish, German, French, Spanish, Italian, Polish and Portuguese.</p></details>
+        <details><summary>Is it an anonymisation tool?</summary><p>Doxudel redacts and can pseudonymise; it does not guarantee that a whole document is anonymous. Human review is required.</p></details>
+        <details><summary>How much does it cost?</summary><p>USD 149.99 per year or USD 19.99 per month through the Microsoft Store, with a one-month free trial. Price varies by region.</p></details>
+
+        <div class="cta-group" style="text-align:center; margin-bottom:60px;">
+            <div class="cta-buttons">
+                <a href="https://apps.microsoft.com/detail/9NJSG1PNMLLZ" target="_blank" rel="noopener noreferrer" class="fallback-btn">Get Doxudel on the Microsoft Store</a>
             </div>
-            <div class="arg-card">
-                <h3>The Hardware Burden of Local LLMs</h3>
-                <p>Running local 70B+ LLMs solves the privacy issue but requires expensive enterprise GPU hardware. Generative models also suffer from semantic drift, offering unpredictable reliability for compliance operations.</p>
-            </div>
-            <div class="arg-card">
-                <h3>The Doxudel Advantage</h3>
-                <p>Doxudel pairs optimized, lightweight on-device NER (Named Entity Recognition) models with deterministic checksum validations. It runs entirely on standard local hardware without external API calls, providing predictable, rule-based outcomes.</p>
-            </div>
-            <div class="arg-card">
-                <h3>Permanent Raster Sanitization</h3>
-                <p>Sensitive areas in documents are flattened into sanitized page images. Masked areas carry no recoverable text, and a searchable layer for unmasked words is enabled by default. Document processing runs on your device.</p>
-            </div>
+            <span class="price-trial">Free download · 1-month free trial</span>
         </div>
 
     </main>

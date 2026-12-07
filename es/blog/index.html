@@ -83,6 +83,20 @@
         .footer a { color: var(--text-muted); text-decoration: none; margin: 0 10px; transition: color 0.2s; }
         .footer a:hover { color: var(--accent); }
         @media (max-width: 768px) { .container { padding-top: 100px; } .section-header h1 { font-size: 2rem; } }
+            /* Touch targets: WCAG 2.5.8 / Lighthouse (mobile) */
+        .nav-brand, .nav-links a, .lang-switch summary { min-height: 48px; display: inline-flex; align-items: center; }
+        .nav-links a { margin-left: 8px; padding: 0 12px; }
+        .lang-switch { margin-left: 8px; }
+        .lang-switch summary { padding: 0 8px; }
+        .lang-menu a { min-height: 48px; padding: 12px 14px; }
+        @media (max-width: 768px) {
+            .nav-content { flex-wrap: wrap; justify-content: flex-start; gap: 6px; padding: 10px 12px; }
+            .nav-brand { width: 100%; }
+            .nav-links { display: flex; flex-wrap: wrap; align-items: center; }
+            .nav-links a { margin-left: 0; padding: 0 10px; }
+            .lang-switch { margin-left: 0; }
+            .container { padding-top: 180px; }
+        }
     </style>
 </head>
 <body>

@@ -49,6 +49,23 @@
     }
     </script>
 
+    <!-- FAQPage structured data (mirrors the visible FAQ on this page) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        { "@type": "Question", "name": "Qu'est-ce que Doxudel ?", "acceptedAnswer": { "@type": "Answer", "text": "Une application de bureau Windows qui détecte et masque les données personnelles dans les documents sur l'appareil, sans les téléverser." } },
+        { "@type": "Question", "name": "Combien de pays ?", "acceptedAnswer": { "@type": "Answer", "text": "Des packs de règles pour 19 pays, avec contrôle par somme de contrôle lorsque le format de l'identifiant le permet. La couverture varie selon la classe d'identifiant." } },
+        { "@type": "Question", "name": "Téléverse-t-il mes documents ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Le traitement des documents s'exécute localement ; seules la licence Microsoft Store et une vérification facultative des mises à jour utilisent le réseau." } },
+        { "@type": "Question", "name": "Quelles langues ?", "acceptedAnswer": { "@type": "Answer", "text": "L'interface est disponible en anglais, turc, allemand, français, espagnol, italien, polonais et portugais." } },
+        { "@type": "Question", "name": "Est-ce un outil d'anonymisation ?", "acceptedAnswer": { "@type": "Answer", "text": "Doxudel caviarde et peut pseudonymiser ; il ne garantit pas qu'un document entier soit anonyme. Une revue humaine est requise." } },
+        { "@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": { "@type": "Answer", "text": "149,99 EUR par an ou 19,99 EUR par mois via le Microsoft Store, avec un mois d'essai gratuit. Le prix varie selon la région." } }
+      ]
+    }
+    </script>
+
     <meta property="og:title" content="Doxudel Desktop | Caviardage PII sans cloud">
     <meta property="og:description" content="Sécurisez votre chaîne de traçabilité. Doxudel associe des modèles NER locaux à des validations déterministes pour un assainissement vérifiable.">
     <meta property="og:image" content="https://vectixore.com/assets/doxudel-og.png">

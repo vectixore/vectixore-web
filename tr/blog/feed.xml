@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+    <title>Vectixore Blog</title>
+    <link>https://vectixore.com/tr/blog/</link>
+    <description>Vectixore LTD'den cihaz üzerinde yapay zekâ gizliliği, belge redaksiyonu, doğrulama sistemleri ve veri koruma mimarisi üzerine mühendislik notları.</description>
+    <language>tr-TR</language>
+    <atom:link href="https://vectixore.com/tr/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+        <title>Cloud LLM'lerde Zero Data Retention neden tamamen güvenli değil</title>
+        <link>https://vectixore.com/tr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html</link>
+        <guid>https://vectixore.com/tr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html</guid>
+        <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+        <description>ZDR etiketi ilk atlamayı bağlar, her alt sağlayıcıyı bağlamaz. Kasım 2026 yönlendirme olayının gösterdiği ve GDPR Madde 28 ile CCPA'nın gerektirdiği.</description>
+        <author>info@vectixore.com (Ahmet Akyuz)</author>
+        <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Ahmet Akyuz</dc:creator>
+        <category>Veri Koruma</category>
+        <category>Yapay Zekâ Altyapısı</category>
+    </item>
+</channel>
+</rss>

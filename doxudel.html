@@ -49,6 +49,23 @@
     }
     </script>
 
+    <!-- FAQPage structured data (mirrors the visible FAQ on this page) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is Doxudel?", "acceptedAnswer": { "@type": "Answer", "text": "A Windows desktop app that finds and masks personal data in documents on the device, without uploading them." } },
+        { "@type": "Question", "name": "How many countries?", "acceptedAnswer": { "@type": "Answer", "text": "Rule packs for 19 countries, with checksum validation where the identifier format supports it. Coverage varies by identifier class." } },
+        { "@type": "Question", "name": "Does it upload my documents?", "acceptedAnswer": { "@type": "Answer", "text": "No. Document processing runs locally; only Microsoft Store licensing and an optional update check use the network." } },
+        { "@type": "Question", "name": "What languages?", "acceptedAnswer": { "@type": "Answer", "text": "The interface is available in English, Turkish, German, French, Spanish, Italian, Polish and Portuguese." } },
+        { "@type": "Question", "name": "Is it an anonymisation tool?", "acceptedAnswer": { "@type": "Answer", "text": "Doxudel redacts and can pseudonymise; it does not guarantee that a whole document is anonymous. Human review is required." } },
+        { "@type": "Question", "name": "How much does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "USD 149.99 per year or USD 19.99 per month through the Microsoft Store, with a one-month free trial. Price varies by region." } }
+      ]
+    }
+    </script>
+
     <meta property="og:title" content="Doxudel Desktop | Zero-Cloud PII Redaction">
     <meta property="og:description" content="Secure your chain-of-custody. Doxudel pairs on-device NER models with deterministic validations for verifiable data sanitization.">
     <meta property="og:image" content="https://vectixore.com/assets/doxudel-og.png">

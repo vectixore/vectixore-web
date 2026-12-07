@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+    <title>Vectixore Blog</title>
+    <link>https://vectixore.com/fr/blog/</link>
+    <description>Notes techniques de Vectixore LTD sur la confidentialité de l'IA sur l'appareil, le caviardage et l'architecture de protection des données.</description>
+    <language>fr-FR</language>
+    <atom:link href="https://vectixore.com/fr/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+        <title>Zero Data Retention sur les LLM cloud : pas totalement sûr</title>
+        <link>https://vectixore.com/fr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html</link>
+        <guid>https://vectixore.com/fr/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html</guid>
+        <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+        <description>Une étiquette ZDR n'engage que le premier saut, pas chaque sous-traitant. Ce que l'incident de routage de 2026 a montré, et ce qu'exige l'article 28 du RGPD.</description>
+        <author>info@vectixore.com (Ahmet Akyuz)</author>
+        <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Ahmet Akyuz</dc:creator>
+        <category>Protection des données</category>
+        <category>Infrastructure d'IA</category>
+    </item>
+</channel>
+</rss>

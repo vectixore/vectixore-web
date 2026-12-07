@@ -49,6 +49,23 @@
     }
     </script>
 
+    <!-- FAQPage structured data (mirrors the visible FAQ on this page) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "pt",
+      "mainEntity": [
+        { "@type": "Question", "name": "O que é o Doxudel?", "acceptedAnswer": { "@type": "Answer", "text": "Uma aplicação de ambiente de trabalho para Windows que identifica e oculta dados pessoais em documentos no próprio dispositivo, sem os carregar." } },
+        { "@type": "Question", "name": "Quantos países?", "acceptedAnswer": { "@type": "Answer", "text": "Pacotes de regras para 19 países, com validação por checksum quando o formato do identificador o permite. A cobertura varia consoante a classe de identificador." } },
+        { "@type": "Question", "name": "Carrega os meus documentos?", "acceptedAnswer": { "@type": "Answer", "text": "Não. O processamento de documentos é executado localmente; apenas a licença da Microsoft Store e uma verificação opcional de atualizações usam a rede." } },
+        { "@type": "Question", "name": "Que idiomas?", "acceptedAnswer": { "@type": "Answer", "text": "A interface está disponível em inglês, turco, alemão, francês, espanhol, italiano, polaco e português." } },
+        { "@type": "Question", "name": "É uma ferramenta de anonimização?", "acceptedAnswer": { "@type": "Answer", "text": "O Doxudel oculta e pode pseudonimizar; não garante que um documento inteiro seja anónimo. É necessária revisão humana." } },
+        { "@type": "Question", "name": "Quanto custa?", "acceptedAnswer": { "@type": "Answer", "text": "149,99 EUR por ano ou 19,99 EUR por mês através da Microsoft Store, com um mês de teste gratuito. O preço varia consoante a região." } }
+      ]
+    }
+    </script>
+
     <meta property="og:title" content="Doxudel Desktop | Ocultação de PII sem nuvem">
     <meta property="og:description" content="Proteja a sua rastreabilidade. O Doxudel combina modelos NER locais com verificações determinísticas para uma higienização de dados verificável.">
     <meta property="og:image" content="https://vectixore.com/assets/doxudel-og.png">

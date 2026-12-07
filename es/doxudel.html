@@ -49,6 +49,23 @@
     }
     </script>
 
+    <!-- FAQPage structured data (mirrors the visible FAQ on this page) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Qué es Doxudel?", "acceptedAnswer": { "@type": "Answer", "text": "Una aplicación de escritorio para Windows que localiza y enmascara datos personales en documentos en el propio dispositivo, sin subirlos." } },
+        { "@type": "Question", "name": "¿Cuántos países?", "acceptedAnswer": { "@type": "Answer", "text": "Paquetes de reglas para 19 países, con validación por suma de comprobación cuando el formato del identificador lo permite. La cobertura varía según la clase de identificador." } },
+        { "@type": "Question", "name": "¿Sube mis documentos?", "acceptedAnswer": { "@type": "Answer", "text": "No. El procesamiento de documentos se ejecuta localmente; solo la licencia de Microsoft Store y una comprobación opcional de actualizaciones usan la red." } },
+        { "@type": "Question", "name": "¿Qué idiomas?", "acceptedAnswer": { "@type": "Answer", "text": "La interfaz está disponible en inglés, turco, alemán, francés, español, italiano, polaco y portugués." } },
+        { "@type": "Question", "name": "¿Es una herramienta de anonimización?", "acceptedAnswer": { "@type": "Answer", "text": "Doxudel redacta y puede seudonimizar; no garantiza que un documento completo sea anónimo. Se requiere revisión humana." } },
+        { "@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": { "@type": "Answer", "text": "149,99 EUR al año o 19,99 EUR al mes a través de Microsoft Store, con un mes de prueba gratuita. El precio varía según la región." } }
+      ]
+    }
+    </script>
+
     <meta property="og:title" content="Doxudel Desktop | Redacción de PII sin nube">
     <meta property="og:description" content="Proteja su trazabilidad. Doxudel combina modelos NER locales con comprobaciones deterministas para una depuración de datos demostrable.">
     <meta property="og:image" content="https://vectixore.com/assets/doxudel-og.png">

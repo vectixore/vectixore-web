@@ -49,6 +49,23 @@
     }
     </script>
 
+    <!-- FAQPage structured data (mirrors the visible FAQ on this page) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "it",
+      "mainEntity": [
+        { "@type": "Question", "name": "Cos'è Doxudel?", "acceptedAnswer": { "@type": "Answer", "text": "Un'app desktop per Windows che individua e oscura i dati personali nei documenti sul dispositivo, senza caricarli." } },
+        { "@type": "Question", "name": "Quanti paesi?", "acceptedAnswer": { "@type": "Answer", "text": "Pacchetti di regole per 19 paesi, con convalida tramite checksum quando il formato dell'identificatore lo consente. La copertura varia in base alla classe di identificatore." } },
+        { "@type": "Question", "name": "Carica i miei documenti?", "acceptedAnswer": { "@type": "Answer", "text": "No. L'elaborazione dei documenti avviene localmente; solo la licenza Microsoft Store e un controllo facoltativo degli aggiornamenti usano la rete." } },
+        { "@type": "Question", "name": "Quali lingue?", "acceptedAnswer": { "@type": "Answer", "text": "L'interfaccia è disponibile in inglese, turco, tedesco, francese, spagnolo, italiano, polacco e portoghese." } },
+        { "@type": "Question", "name": "È uno strumento di anonimizzazione?", "acceptedAnswer": { "@type": "Answer", "text": "Doxudel oscura e può pseudonimizzare; non garantisce che un intero documento sia anonimo. È richiesta una revisione umana." } },
+        { "@type": "Question", "name": "Quanto costa?", "acceptedAnswer": { "@type": "Answer", "text": "149,99 EUR all'anno o 19,99 EUR al mese tramite Microsoft Store, con un mese di prova gratuita. Il prezzo varia in base alla regione." } }
+      ]
+    }
+    </script>
+
     <meta property="og:title" content="Doxudel Desktop | Oscuramento dei PII senza cloud">
     <meta property="og:description" content="Garantisci la tua tracciabilità. Doxudel combina modelli NER locali con controlli deterministici per una bonifica dei dati verificabile.">
     <meta property="og:image" content="https://vectixore.com/assets/doxudel-og.png">

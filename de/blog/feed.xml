@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+    <title>Vectixore Blog</title>
+    <link>https://vectixore.com/de/blog/</link>
+    <description>Technische Notizen von Vectixore LTD zu KI-Datenschutz auf dem Gerät, Dokumentenschwärzung, Verifikationssystemen und Datenschutzarchitektur.</description>
+    <language>de-DE</language>
+    <atom:link href="https://vectixore.com/de/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+        <title>Zero Data Retention bei Cloud-LLMs: nicht vollständig sicher</title>
+        <link>https://vectixore.com/de/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html</link>
+        <guid>https://vectixore.com/de/blog/why-zero-data-retention-cloud-llm-isnt-totally-secure.html</guid>
+        <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+        <description>Ein ZDR-Label bindet nur den ersten Hop, nicht jeden Sub-Prozessor. Was der Routing-Vorfall 2026 zeigte und was DSGVO-Artikel 28 und der CCPA verlangen.</description>
+        <author>info@vectixore.com (Ahmet Akyuz)</author>
+        <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Ahmet Akyuz</dc:creator>
+        <category>Datenschutz</category>
+        <category>KI-Infrastruktur</category>
+    </item>
+</channel>
+</rss>

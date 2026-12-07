@@ -49,6 +49,23 @@
     }
     </script>
 
+    <!-- FAQPage structured data (mirrors the visible FAQ on this page) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        { "@type": "Question", "name": "Was ist Doxudel?", "acceptedAnswer": { "@type": "Answer", "text": "Eine Windows-Desktop-App, die personenbezogene Daten in Dokumenten auf dem Gerät findet und maskiert, ohne sie hochzuladen." } },
+        { "@type": "Question", "name": "Wie viele Länder?", "acceptedAnswer": { "@type": "Answer", "text": "Regelpakete für 19 Länder, mit Prüfsummenvalidierung, wo das Kennungsformat es unterstützt. Die Abdeckung variiert je nach Kennungsklasse." } },
+        { "@type": "Question", "name": "Lädt es meine Dokumente hoch?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Dokumentverarbeitung läuft lokal; nur die Microsoft-Store-Lizenzierung und eine optionale Update-Prüfung nutzen das Netzwerk." } },
+        { "@type": "Question", "name": "Welche Sprachen?", "acceptedAnswer": { "@type": "Answer", "text": "Die Oberfläche ist in Englisch, Türkisch, Deutsch, Französisch, Spanisch, Italienisch, Polnisch und Portugiesisch verfügbar." } },
+        { "@type": "Question", "name": "Ist es ein Anonymisierungswerkzeug?", "acceptedAnswer": { "@type": "Answer", "text": "Doxudel schwärzt und kann pseudonymisieren; es garantiert nicht, dass ein ganzes Dokument anonym ist. Eine menschliche Prüfung ist erforderlich." } },
+        { "@type": "Question", "name": "Was kostet es?", "acceptedAnswer": { "@type": "Answer", "text": "149,99 EUR pro Jahr oder 19,99 EUR pro Monat über den Microsoft Store, mit einem Monat kostenloser Testphase. Der Preis variiert je nach Region." } }
+      ]
+    }
+    </script>
+
     <meta property="og:title" content="Doxudel Desktop | PII-Schwärzung ohne Cloud">
     <meta property="og:description" content="Sichern Sie Ihre Nachvollziehbarkeit. Doxudel kombiniert lokale NER-Modelle mit deterministischen Prüfungen für nachweisbare Datenbereinigung.">
     <meta property="og:image" content="https://vectixore.com/assets/doxudel-og.png">

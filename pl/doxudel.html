@@ -49,6 +49,23 @@
     }
     </script>
 
+    <!-- FAQPage structured data (mirrors the visible FAQ on this page) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "pl",
+      "mainEntity": [
+        { "@type": "Question", "name": "Czym jest Doxudel?", "acceptedAnswer": { "@type": "Answer", "text": "Aplikacja desktopowa dla Windows, która odnajduje i zamazuje dane osobowe w dokumentach na urządzeniu, bez ich przesyłania." } },
+        { "@type": "Question", "name": "Ile krajów?", "acceptedAnswer": { "@type": "Answer", "text": "Zestawy reguł dla 19 krajów, z walidacją sumy kontrolnej, gdy format identyfikatora na to pozwala. Zakres zależy od klasy identyfikatora." } },
+        { "@type": "Question", "name": "Czy przesyła moje dokumenty?", "acceptedAnswer": { "@type": "Answer", "text": "Nie. Przetwarzanie dokumentów odbywa się lokalnie; jedynie licencja Microsoft Store i opcjonalne sprawdzanie aktualizacji korzystają z sieci." } },
+        { "@type": "Question", "name": "Jakie języki?", "acceptedAnswer": { "@type": "Answer", "text": "Interfejs jest dostępny w językach: angielskim, tureckim, niemieckim, francuskim, hiszpańskim, włoskim, polskim i portugalskim." } },
+        { "@type": "Question", "name": "Czy to narzędzie do anonimizacji?", "acceptedAnswer": { "@type": "Answer", "text": "Doxudel redaguje i może pseudonimizować; nie gwarantuje, że cały dokument jest anonimowy. Wymagana jest weryfikacja przez człowieka." } },
+        { "@type": "Question", "name": "Ile to kosztuje?", "acceptedAnswer": { "@type": "Answer", "text": "149,99 EUR rocznie lub 19,99 EUR miesięcznie przez Microsoft Store, z miesięcznym bezpłatnym okresem próbnym. Cena zależy od regionu." } }
+      ]
+    }
+    </script>
+
     <meta property="og:title" content="Doxudel Desktop | Redakcja danych osobowych bez chmury">
     <meta property="og:description" content="Zapewnij możliwość śledzenia. Doxudel łączy lokalne modele NER z deterministycznymi kontrolami, zapewniając weryfikowalne oczyszczanie danych.">
     <meta property="og:image" content="https://vectixore.com/assets/doxudel-og.png">
